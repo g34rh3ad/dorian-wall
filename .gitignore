@@ -1,0 +1,26 @@
+# Local configuration and secrets
+server/.env
+server/.env.local
+*.pem
+*.key
+*identity*.json
+token-authority.json
+
+# Runtime data
+drive.db
+drive.db-*
+storage/
+server/certs/
+*.sock
+
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+
+# Generated uploads and outputs
+uploads/
+outputs/

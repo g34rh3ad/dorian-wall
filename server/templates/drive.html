@@ -1,0 +1,968 @@
+{% extends "base.html" %}
+
+{% block title %}Drive - The Dorian Wall{% endblock %}
+
+{% block extra_head %}
+<style>
+    .dw-shell { --dw-bg:#080d18; --dw-panel:#101827; --dw-panel-soft:#111c2e; --dw-line:rgba(148,163,184,.13); --dw-muted:#91a0b8; --dw-cyan:#63e3ee; --dw-blue:#67a9ff; display:grid; grid-template-columns:258px minmax(0,1fr); height:100vh; min-height:640px; overflow:hidden; color:#e8eef8; background:radial-gradient(ellipse at 76% -12%,rgba(15,91,134,.17),transparent 34%),var(--dw-bg); font-family:Inter,system-ui,sans-serif; }
+    .dw-shell * { box-sizing:border-box; }
+    .dw-shell button,.dw-shell input { font:inherit; }
+    .dw-shell button { color:inherit; }
+    .dw-sidebar { display:flex; flex-direction:column; min-width:0; padding:22px 15px 16px; background:linear-gradient(180deg,rgba(18,28,45,.98),rgba(12,19,32,.99)); border-right:1px solid var(--dw-line); }
+    .dw-brand { display:flex; align-items:center; gap:12px; padding:2px 9px 25px; }
+    .dw-brand-mark { width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(99,227,238,.33);border-radius:13px;color:var(--dw-cyan);background:linear-gradient(145deg,rgba(34,211,238,.2),rgba(37,99,235,.12));box-shadow:0 8px 30px rgba(6,182,212,.12); }
+    .dw-brand-name { font-size:14px;font-weight:700;letter-spacing:.01em;color:#f6f9ff; }
+    .dw-brand-caption { margin-top:3px;color:#8190a9;font-size:10px;letter-spacing:.15em;text-transform:uppercase; }
+    .dw-nav-label { padding:14px 11px 8px;color:#74839a;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase; }
+    .dw-nav { display:grid;gap:5px; }
+    .dw-nav-link { width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#aab7ca;text-align:left;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,color .18s; }
+    .dw-nav-link:hover { background:rgba(148,163,184,.08);color:#f4f7fc; }
+    .dw-nav-link.active { color:#d9fbff;background:linear-gradient(90deg,rgba(34,211,238,.15),rgba(59,130,246,.08));border-color:rgba(103,217,238,.12); }
+    .dw-nav-link svg { width:18px;height:18px;flex:none;color:#8497b1; }
+    .dw-nav-link.active svg { color:var(--dw-cyan); }
+    .dw-nav-link span:nth-child(2) { flex:1; }
+    .dw-nav-count { color:#8292aa;font-size:11px;font-variant-numeric:tabular-nums; }
+    .dw-sidebar-rule { height:1px;margin:17px 7px 4px;background:var(--dw-line); }
+    .dw-folder-nav { display:grid;gap:3px;overflow:auto;max-height:34vh;padding:0 3px; }
+    .dw-folder-nav button { display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:#8e9db3;text-align:left;cursor:pointer; }
+    .dw-folder-nav button:hover { background:rgba(148,163,184,.08);color:#eef5ff; }
+    .dw-folder-nav svg { width:15px;height:15px;color:#97a7bf;flex:none; }
+    .dw-folder-nav span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+    .dw-sidebar-spacer { flex:1;min-height:20px; }
+    .dw-private-note { display:flex;gap:10px;padding:13px 12px;margin:12px 2px 14px;border:1px solid rgba(103,217,238,.12);border-radius:12px;background:rgba(9,29,42,.45); }
+    .dw-private-note svg { width:17px;height:17px;flex:none;color:var(--dw-cyan); }
+    .dw-private-note strong { display:block;font-size:11px;color:#d9faff; }
+    .dw-private-note span { display:block;margin-top:4px;color:#8493a9;font-size:10px;line-height:1.5; }
+    .dw-user-card { display:flex;align-items:center;gap:11px;padding:13px 10px 2px;border-top:1px solid var(--dw-line); }
+    .dw-avatar { width:34px;height:34px;display:grid;place-items:center;flex:none;border:1px solid rgba(99,227,238,.23);border-radius:50%;background:rgba(34,211,238,.12);color:#9cf4f7;font-size:12px;font-weight:700; }
+    .dw-user-name { min-width:0;flex:1;color:#f2f5fb;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+    .dw-user-role { margin-top:4px;color:#8493a9;font-size:10px; }
+    .dw-main { min-width:0;display:flex;flex-direction:column;overflow:hidden; }
+    .dw-topbar { min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:0 clamp(22px,4vw,58px);border-bottom:1px solid var(--dw-line);background:rgba(8,13,24,.7); }
+    .dw-topbar-left,.dw-topbar-actions { display:flex;align-items:center;gap:13px;min-width:0; }
+    .dw-crumb { color:#8493a9;font-size:12px; }
+    .dw-crumb-current { color:#dbe4f1;font-weight:600; }
+    .dw-topbar-divider { color:#475569;font-size:14px; }
+    .dw-search { display:flex;align-items:center;gap:9px;width:min(260px,28vw);height:40px;padding:0 12px;border:1px solid rgba(148,163,184,.16);border-radius:10px;background:rgba(15,23,42,.72);color:#8190a9; }
+    .dw-search:focus-within { border-color:rgba(99,227,238,.45);box-shadow:0 0 0 3px rgba(34,211,238,.08); }
+    .dw-search svg { width:16px;height:16px;flex:none; }
+    .dw-search input { width:100%;border:0;outline:0;background:transparent;color:#e7eef8;font-size:12px; }
+    .dw-search input::placeholder { color:#74839a; }
+    .dw-icon-button { width:39px;height:39px;display:grid;place-items:center;border:1px solid transparent;border-radius:10px;background:transparent;color:#9baac0;cursor:pointer; }
+    .dw-icon-button:hover { border-color:var(--dw-line);background:rgba(148,163,184,.07);color:white; }
+    .dw-icon-button svg { width:18px;height:18px; }
+    .dw-button { min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;border:1px solid rgba(148,163,184,.17);border-radius:10px;background:rgba(15,23,42,.74);color:#d3ddeb;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .16s,border-color .16s,background .16s; }
+    .dw-button:hover { border-color:rgba(148,163,184,.34);background:rgba(30,41,59,.85);transform:translateY(-1px); }
+    .dw-button svg { width:16px;height:16px; }
+    .dw-button-primary { border-color:rgba(99,227,238,.5);background:linear-gradient(110deg,#1db6c4,#3d82ed);color:#04151c;box-shadow:0 8px 24px rgba(14,165,233,.16); }
+    .dw-button-primary:hover { border-color:#88f3fb;background:linear-gradient(110deg,#48d8df,#67a9ff); }
+    .dw-content { flex:1;overflow:auto;padding:30px clamp(22px,4vw,58px) 48px; }
+    .dw-welcome { position:relative;display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:208px;padding:31px 35px;overflow:hidden;border:1px solid rgba(87,190,221,.19);border-radius:20px;background:radial-gradient(circle at 82% 40%,rgba(34,211,238,.18),transparent 26%),linear-gradient(110deg,#111d31 0%,#10243a 56%,#10263b 100%);box-shadow:0 20px 55px rgba(0,0,0,.18); }
+    .dw-welcome::after { content:"";position:absolute;inset:auto -3% -130px 49%;height:220px;border:1px solid rgba(103,217,238,.1);border-radius:50%;transform:rotate(-15deg);pointer-events:none; }
+    .dw-welcome-copy { position:relative;z-index:1;max-width:590px; }
+    .dw-eyebrow { display:flex;align-items:center;gap:8px;color:#81dce6;font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase; }
+    .dw-eyebrow-mark { width:6px;height:6px;border-radius:50%;background:#5ee3e8;box-shadow:0 0 12px #5ee3e8; }
+    .dw-welcome h1 { margin:13px 0 8px;color:#f6f9ff;font-size:clamp(24px,3vw,34px);font-weight:650;letter-spacing:-.04em;line-height:1.15; }
+    .dw-welcome h1 span { color:#83e5eb; }
+    .dw-welcome p { max-width:515px;margin:0;color:#a7b6c9;font-size:13px;line-height:1.7; }
+    .dw-welcome-actions { display:flex;gap:10px;margin-top:21px; }
+    .dw-welcome-art { position:relative;z-index:1;width:190px;height:150px;flex:none;display:grid;place-items:center; }
+    .dw-orbit { position:absolute;width:138px;height:138px;border:1px solid rgba(103,217,238,.17);border-radius:50%;box-shadow:0 0 42px rgba(34,211,238,.06); }
+    .dw-orbit::before,.dw-orbit::after { content:"";position:absolute;border:1px solid rgba(103,217,238,.17);border-radius:50%;inset:15px; }
+    .dw-orbit::after { inset:31px; }
+    .dw-shield { position:relative;width:65px;height:72px;display:grid;place-items:center;border:1px solid rgba(126,230,238,.32);border-radius:20px;background:linear-gradient(145deg,rgba(53,188,202,.28),rgba(44,112,204,.25));color:#a8f5f5;box-shadow:0 0 35px rgba(34,211,238,.16); }
+    .dw-shield svg { width:33px;height:33px; }
+    .dw-float-tag { position:absolute;padding:7px 9px;border:1px solid rgba(148,163,184,.15);border-radius:8px;background:rgba(5,13,24,.74);color:#bdccdf;font-size:9px;letter-spacing:.04em; }
+    .dw-float-tag.one { top:11px;right:-1px; }.dw-float-tag.two { bottom:13px;left:-7px; }
+    .dw-stats { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0 34px; }
+    .dw-stat { display:flex;align-items:center;gap:13px;min-height:87px;padding:17px 18px;border:1px solid var(--dw-line);border-radius:14px;background:linear-gradient(145deg,rgba(17,27,43,.88),rgba(12,20,34,.88)); }
+    .dw-stat-icon { width:38px;height:38px;display:grid;place-items:center;flex:none;border:1px solid rgba(99,227,238,.13);border-radius:11px;background:rgba(34,211,238,.08);color:#77dce5; }
+    .dw-stat-icon svg { width:18px;height:18px; }
+    .dw-stat-value { color:#f2f6fc;font-size:21px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums; }
+    .dw-stat-label { margin-top:4px;color:#8391a6;font-size:10px; }
+    .dw-stat-secure .dw-stat-icon { border-color:rgba(74,222,128,.15);background:rgba(34,197,94,.08);color:#7ce3a0; }
+    .dw-stat-secure .dw-stat-value { font-size:13px;letter-spacing:0; }
+    .dw-section { border:1px solid var(--dw-line);border-radius:17px;background:rgba(13,21,35,.76);overflow:hidden; }
+    .dw-section-head { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px 17px; }
+    .dw-section-kicker { color:#7b8ba3;font-size:9px;font-weight:700;letter-spacing:.17em;text-transform:uppercase; }
+    .dw-section-title { margin:6px 0 0;color:#f0f5fb;font-size:18px;font-weight:620;letter-spacing:-.02em; }
+    .dw-section-subtitle { margin:5px 0 0;color:#8695aa;font-size:11px; }
+    .dw-section-head-actions { display:flex;align-items:center;gap:9px; }
+    .dw-toolbar { display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px;border-top:1px solid var(--dw-line);border-bottom:1px solid var(--dw-line);background:rgba(11,18,30,.6); }
+    .dw-tabs { display:flex;align-items:center;gap:5px;padding:4px;border:1px solid rgba(148,163,184,.11);border-radius:10px;background:rgba(5,11,20,.55); }
+    .dw-tab { display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:0;border-radius:7px;background:transparent;color:#8e9db2;font-size:11px;cursor:pointer; }
+    .dw-tab:hover { color:#e4ebf6; }
+    .dw-tab.active { background:rgba(45,212,224,.12);color:#a4f2f4; }
+    .dw-tab-count { color:#8393a8;font-size:10px; }
+    .dw-view-meta { color:#8190a6;font-size:10px;white-space:nowrap; }
+    .dw-list-head { display:grid;grid-template-columns:minmax(200px,1fr) 125px 150px 100px;gap:14px;padding:12px 23px;color:#72829a;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase; }
+    .dw-item-list { display:grid; }
+    .dw-item-row { display:grid;grid-template-columns:minmax(200px,1fr) 125px 150px 100px;align-items:center;gap:14px;min-height:68px;padding:10px 23px;border-top:1px solid rgba(148,163,184,.09);transition:background .15s; }
+    .dw-item-row:hover { background:rgba(148,163,184,.045); }
+    .dw-folder-row { width:100%;border-right:0;border-bottom:0;border-left:0;text-align:left;color:inherit;cursor:pointer; }
+    .dw-item-name { min-width:0;display:flex;align-items:center;gap:12px; }
+    .dw-file-icon { width:38px;height:38px;display:grid;place-items:center;flex:none;border:1px solid rgba(99,169,255,.15);border-radius:10px;background:rgba(59,130,246,.09);color:#86b7ff; }
+    .dw-file-icon.folder { border-color:rgba(250,204,109,.14);background:rgba(245,158,11,.08);color:#f2c870; }
+    .dw-file-icon svg { width:18px;height:18px; }
+    .dw-item-title { overflow:hidden;color:#e4ebf5;font-size:12px;font-weight:550;text-overflow:ellipsis;white-space:nowrap; }
+    .dw-item-detail { margin-top:4px;color:#7d8ba0;font-size:10px; }
+    .dw-item-meta { color:#96a4b8;font-size:11px; }
+    .dw-row-actions { display:flex;justify-content:flex-end;gap:4px; }
+    .dw-row-actions button { width:31px;height:31px;display:grid;place-items:center;border:1px solid transparent;border-radius:8px;background:transparent;color:#8d9bb0;cursor:pointer; }
+    .dw-row-actions button:hover { border-color:var(--dw-line);background:rgba(148,163,184,.08);color:#dfe8f5; }
+    .dw-row-actions button.danger:hover { color:#ff9297;background:rgba(239,68,68,.1); }
+    .dw-row-actions svg { width:15px;height:15px; }
+    .dw-empty { display:grid;justify-items:center;padding:53px 24px 58px;text-align:center; }
+    .dw-empty-icon { width:62px;height:62px;display:grid;place-items:center;border:1px solid rgba(99,227,238,.16);border-radius:18px;background:rgba(34,211,238,.07);color:#76dfe7; }
+    .dw-empty-icon svg { width:27px;height:27px; }
+    .dw-empty h3 { margin:18px 0 6px;color:#eaf1fa;font-size:15px;font-weight:600; }
+    .dw-empty p { max-width:360px;margin:0;color:#8998ad;font-size:11px;line-height:1.7; }
+    .dw-empty-actions { display:flex;gap:9px;margin-top:19px; }
+    .dw-loading,.dw-error { padding:28px;text-align:center;color:#8998ad;font-size:12px; }
+    .dw-error { color:#ffadb1; }
+    .dw-mobile-toggle { display:none; }
+    .dw-profile-wrap { position:relative; }
+    .dw-profile-menu { position:absolute;top:47px;right:0;z-index:25;width:190px;padding:6px;border:1px solid rgba(148,163,184,.17);border-radius:12px;background:#111a29;box-shadow:0 18px 55px rgba(0,0,0,.45); }
+    .dw-profile-menu a,.dw-profile-menu button { width:100%;display:flex;align-items:center;gap:9px;padding:10px;border:0;border-radius:8px;background:transparent;color:#d2dceb;font-size:11px;text-align:left;text-decoration:none;cursor:pointer; }
+    .dw-profile-menu a:hover,.dw-profile-menu button:hover { background:rgba(148,163,184,.09); }
+    .dw-profile-menu .signout { color:#ff9a9f; }
+    .dw-overlay { display:none; }
+    .upload-progress { position:fixed;right:24px;bottom:22px;z-index:50;width:min(360px,calc(100vw - 32px));padding:16px;border:1px solid var(--dw-line);border-radius:14px;background:#111a29;box-shadow:0 18px 45px rgba(0,0,0,.4); }
+    .modal-backdrop { position:fixed;inset:0;z-index:60;background:rgba(2,6,15,.72);backdrop-filter:blur(6px); }
+    .modal { position:fixed;inset:0;z-index:61;display:flex;align-items:center;justify-content:center;padding:20px; }
+    .modal-content { width:min(520px,100%);max-height:90vh;overflow:auto;border:1px solid rgba(148,163,184,.2);border-radius:16px;background:#111a29;box-shadow:0 25px 80px rgba(0,0,0,.56); }
+    .drop-zone { padding:34px 20px;border:1px dashed rgba(99,227,238,.32);border-radius:14px;background:rgba(34,211,238,.035);text-align:center; }
+    .drop-zone.active { border-color:#63e3ee;background:rgba(34,211,238,.1); }
+    @media(max-width:1180px) { .dw-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }.dw-welcome-art { width:150px; }.dw-list-head,.dw-item-row { grid-template-columns:minmax(180px,1fr) 100px 130px 82px; } }
+    @media(max-width:900px) { .dw-shell { grid-template-columns:1fr; }.dw-sidebar { display:none; }.dw-mobile-toggle { display:grid; }.dw-topbar { min-height:66px;padding:0 20px; }.dw-content { padding:23px 20px 36px; }.dw-welcome { padding:26px; }.dw-welcome-art { width:125px;transform:scale(.88); }.dw-overlay { position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6); }.dw-sidebar.mobile-open { position:fixed;inset:0 auto 0 0;z-index:40;display:flex;width:270px;box-shadow:20px 0 60px rgba(0,0,0,.4); }.dw-overlay.visible { display:block; } }
+    @media(max-width:640px) { .dw-topbar { gap:10px;padding:0 14px; }.dw-crumb,.dw-topbar-divider { display:none; }.dw-topbar-actions { gap:6px; }.dw-search { width:39px;height:39px;padding:0;justify-content:center;border-color:transparent;background:transparent; }.dw-search input { display:none; }.dw-topbar .dw-button-primary { width:40px;padding:0;font-size:0; }.dw-topbar .dw-button-primary svg { width:18px;height:18px; }.dw-content { padding:18px 13px 28px; }.dw-welcome { min-height:0;padding:23px 21px; }.dw-welcome-art { display:none; }.dw-welcome h1 { font-size:25px; }.dw-welcome p { font-size:12px; }.dw-welcome-actions .dw-button { flex:1;padding:0 9px;font-size:10px; }.dw-stats { gap:8px;margin:12px 0 22px; }.dw-stat { min-height:74px;gap:9px;padding:12px; }.dw-stat-icon { width:32px;height:32px; }.dw-stat-value { font-size:18px; }.dw-stat-secure .dw-stat-value { font-size:11px; }.dw-section-head { align-items:flex-start;padding:17px 15px 14px; }.dw-section-head-actions .dw-button-secondary { display:none; }.dw-toolbar { padding:10px 12px; }.dw-view-meta { display:none; }.dw-list-head { display:none; }.dw-item-row { grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:12px 14px; }.dw-item-meta { grid-column:1; padding-left:50px;font-size:10px; }.dw-row-actions { grid-column:2;grid-row:1 / span 2; }.dw-item-name { gap:10px; }.dw-file-icon { width:35px;height:35px; }.dw-item-title { max-width:54vw; }.dw-empty { padding:42px 18px; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dw-shell" x-data="driveApp">
+    <div class="dw-overlay" data-action="closeSidebar"></div>
+    <aside class="dw-sidebar">
+        <div class="dw-brand">
+            <div class="dw-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6l7-3z"/><path d="m9.5 12 1.7 1.7 3.5-3.7"/></svg></div>
+            <div><div class="dw-brand-name">Dorian Wall</div><div class="dw-brand-caption">Private workspace</div></div>
+        </div>
+        <div class="dw-nav-label">Workspace</div>
+        <nav class="dw-nav" aria-label="Workspace navigation">
+            <button type="button" class="dw-nav-link" data-nav-view="files" data-action="navigateFiles">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 7.5A2.5 2.5 0 016 5h4l2 2h6a2.5 2.5 0 012.5 2.5v8A2.5 2.5 0 0118 20H6a2.5 2.5 0 01-2.5-2.5z"/></svg><span>My files</span><span class="dw-nav-count" x-text="files.length"></span>
+            </button>
+            <button type="button" class="dw-nav-link" data-nav-view="shared" data-action="navigateShared">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.2m-6.6 6.8 6.6 4.2"/></svg><span>Shared with me</span><span class="dw-nav-count" x-text="sharedFiles.length"></span>
+            </button>
+            <button type="button" class="dw-nav-link" data-action="openNewFolder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 5v14M5 12h14"/></svg><span>New folder</span>
+            </button>
+        </nav>
+        <div class="dw-sidebar-rule"></div>
+        <div class="dw-nav-label">Folders</div>
+        <div class="dw-folder-nav">
+            <template x-for="folder in folderTree" :key="folder.folder_id">
+                <button type="button" data-action="navigateFolder" :data-folder-id="folder.folder_id">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 7.5A2.5 2.5 0 016 5h4l2 2h6a2.5 2.5 0 012.5 2.5v8A2.5 2.5 0 0118 20H6a2.5 2.5 0 01-2.5-2.5z"/></svg><span x-text="folder.name"></span>
+                </button>
+            </template>
+            <p x-show="noFolders" style="padding:7px 10px;color:#65758c;font-size:10px">Folders you create appear here.</p>
+        </div>
+        <div class="dw-sidebar-spacer"></div>
+        <div class="dw-private-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6l7-3z"/><path d="M9 12h6m-3-3v6"/></svg>
+            <div><strong>Private by design</strong><span>Your files are encrypted on this device before they leave it.</span></div>
+        </div>
+        <div class="dw-user-card">
+            <div class="dw-avatar">{{ user.sub[:1]|upper }}</div>
+            <div style="min-width:0;flex:1"><div class="dw-user-name" x-text="user.sub"></div><div class="dw-user-role">Secure account</div></div>
+            <a href="/ui/settings" class="dw-icon-button" aria-label="Account settings" title="Account settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19 13.5v-3l-2-.5a6 6 0 00-.6-1.4l1.1-1.8-2.1-2.1-1.8 1.1a6 6 0 00-1.4-.6l-.5-2h-3l-.5 2a6 6 0 00-1.4.6L5 4.7 2.9 6.8 4 8.6a6 6 0 00-.6 1.4l-2 .5v3l2 .5a6 6 0 00.6 1.4l-1.1 1.8L5 19.3l1.8-1.1a6 6 0 001.4.6l.5 2h3l.5-2a6 6 0 001.4-.6l1.8 1.1 2.1-2.1-1.1-1.8a6 6 0 00.6-1.4z" transform="translate(1 0) scale(.92)"/></svg></a>
+        </div>
+    </aside>
+
+    <main id="main-content" class="dw-main">
+        <header class="dw-topbar">
+            <div class="dw-topbar-left">
+                <button type="button" class="dw-icon-button dw-mobile-toggle" data-action="toggleSidebar" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                <span class="dw-crumb">Workspace</span><span class="dw-topbar-divider">/</span><span class="dw-crumb dw-crumb-current" x-text="currentTitle"></span>
+            </div>
+            <div class="dw-topbar-actions">
+                <label class="dw-search" aria-label="Search files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="vault-search" type="search" placeholder="Search your drive" autocomplete="off"></label>
+                <button type="button" class="dw-button dw-button-primary" data-action="openUploadModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><span>Upload files</span></button>
+                <div class="dw-profile-wrap">
+                    <button type="button" class="dw-icon-button" data-action="toggleProfile" aria-label="Open account menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></svg></button>
+                    <div class="dw-profile-menu" x-show="profileOpen" x-cloak>
+                        <a href="/ui/settings">Account settings</a>
+                        <a href="/ui/security">Cybersecurity policies</a>
+                        {% if 'admin' in user.scope %}<a href="/admin">Admin console</a>{% endif %}
+                        <button type="button" class="signout" data-action="signOut">Sign out</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dw-content">
+            <section class="dw-welcome">
+                <div class="dw-welcome-copy">
+                    <div class="dw-eyebrow"><span class="dw-eyebrow-mark"></span>Secure workspace</div>
+                    <h1>Welcome back, <span x-text="user.sub"></span></h1>
+                    <p>Your private drive is ready. Keep important files organized and protected with encryption that starts on your device.</p>
+                    <div class="dw-welcome-actions">
+                        <button type="button" class="dw-button dw-button-primary" data-action="openUploadModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>Upload a file</button>
+                        <button type="button" class="dw-button" data-action="openNewFolder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 7.5A2.5 2.5 0 016 5h4l2 2h6a2.5 2.5 0 012.5 2.5v8A2.5 2.5 0 0118 20H6a2.5 2.5 0 01-2.5-2.5z"/><path d="M12 10v6m-3-3h6"/></svg>Create folder</button>
+                    </div>
+                </div>
+                <div class="dw-welcome-art" aria-hidden="true"><div class="dw-orbit"></div><div class="dw-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6l7-3z"/><path d="m9.2 12.1 1.8 1.8 4-4.2"/></svg></div><span class="dw-float-tag one">AES-256 encrypted</span><span class="dw-float-tag two">Keys stay on device</span></div>
+            </section>
+
+            <section class="dw-stats" aria-label="Drive overview">
+                <div class="dw-stat"><div class="dw-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3.5h9l5 5V20a1 1 0 01-1 1H6a1 1 0 01-1-1z"/><path d="M14 3.5V9h5M8 13h8M8 16.5h6"/></svg></div><div><div class="dw-stat-value" x-text="currentFileCount"></div><div class="dw-stat-label" x-text="currentFileLabel"></div></div></div>
+                <div class="dw-stat"><div class="dw-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 7.5A2.5 2.5 0 016 5h4l2 2h6a2.5 2.5 0 012.5 2.5v8A2.5 2.5 0 0118 20H6a2.5 2.5 0 01-2.5-2.5z"/></svg></div><div><div class="dw-stat-value" x-text="currentFolderCount"></div><div class="dw-stat-label">Folders in this folder</div></div></div>
+                <div class="dw-stat"><div class="dw-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.2m-6.6 6.8 6.6 4.2"/></svg></div><div><div class="dw-stat-value" x-text="sharedFiles.length"></div><div class="dw-stat-label">Shared with you</div></div></div>
+                <div class="dw-stat dw-stat-secure"><div class="dw-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 118 0v3m-4 4v3"/></svg></div><div><div class="dw-stat-value">On-device encryption</div><div class="dw-stat-label">Private keys stay with you</div></div></div>
+            </section>
+
+            <section class="dw-section">
+                <div class="dw-section-head">
+                    <div><div class="dw-section-kicker">Your space</div><h2 class="dw-section-title" x-text="currentTitle"></h2><p class="dw-section-subtitle" x-text="viewSubtitle"></p></div>
+                    <div class="dw-section-head-actions"><button type="button" class="dw-button dw-button-secondary" data-action="openNewFolder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>New folder</button><button type="button" class="dw-button dw-button-primary" data-action="openUploadModal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>Upload</button></div>
+                </div>
+                <div class="dw-toolbar">
+                    <div class="dw-tabs" role="tablist" aria-label="File views"><button type="button" class="dw-tab" data-view-tab="files" data-action="navigateFiles">My files <span class="dw-tab-count" x-text="files.length"></span></button><button type="button" class="dw-tab" data-view-tab="shared" data-action="navigateShared">Shared <span class="dw-tab-count" x-text="sharedFiles.length"></span></button></div>
+                    <span class="dw-view-meta" x-text="viewMeta"></span>
+                </div>
+                <div class="dw-list-head"><span>Name</span><span>Size</span><span>Modified</span><span style="text-align:right">Actions</span></div>
+                <div class="dw-item-list">
+                    <template x-for="folder in visibleFolders" :key="folder.folder_id">
+                        <button type="button" class="dw-item-row dw-folder-row" data-action="navigateFolder" :data-folder-id="folder.folder_id">
+                            <span class="dw-item-name"><span class="dw-file-icon folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 7.5A2.5 2.5 0 016 5h4l2 2h6a2.5 2.5 0 012.5 2.5v8A2.5 2.5 0 0118 20H6a2.5 2.5 0 01-2.5-2.5z"/></svg></span><span style="min-width:0"><span class="dw-item-title" x-text="folder.name"></span><span class="dw-item-detail">Folder</span></span></span><span class="dw-item-meta">—</span><span class="dw-item-meta" x-text="folder.createdLabel"></span><span class="dw-row-actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg></span>
+                        </button>
+                    </template>
+                    <template x-for="file in visibleFiles" :key="file.file_id">
+                        <div class="dw-item-row">
+                            <span class="dw-item-name"><span class="dw-file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3.5h9l5 5V20a1 1 0 01-1 1H6a1 1 0 01-1-1z"/><path d="M14 3.5V9h5M8 13h8M8 16.5h6"/></svg></span><span style="min-width:0"><span class="dw-item-title" x-text="file.filename"></span><span class="dw-item-detail" x-show="file.isOwned">Encrypted file</span><span class="dw-item-detail" x-show="file.isShared" x-text="file.owner"></span></span></span>
+                            <span class="dw-item-meta" x-text="file.sizeLabel"></span><span class="dw-item-meta" x-text="file.createdLabel"></span>
+                            <span class="dw-row-actions"><button type="button" data-action="downloadFile" :data-file-id="file.file_id" :data-filename="file.filename" title="Download file" aria-label="Download file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg></button><button type="button" x-show="file.isOwned" data-action="openShareModal" :data-file-id="file.file_id" :data-filename="file.filename" title="Share file" aria-label="Share file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.2m-6.6 6.8 6.6 4.2"/></svg></button><button type="button" class="danger" x-show="file.isOwned" data-action="deleteFile" :data-file-id="file.file_id" title="Delete file" aria-label="Delete file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16m-10 4v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></span>
+                        </div>
+                    </template>
+                </div>
+                <div class="dw-loading" x-show="loadingFiles">Loading your files…</div>
+                <div class="dw-error" x-show="loadError" x-text="loadError"></div>
+                <div class="dw-empty" x-show="emptyVisible">
+                    <div class="dw-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3.5h9l5 5V20a1 1 0 01-1 1H6a1 1 0 01-1-1z"/><path d="M14 3.5V9h5M12 12v6m-3-3h6"/></svg></div>
+                    <h3 x-text="emptyTitle"></h3>
+                    <p x-text="emptyDescription"></p>
+                    <div class="dw-empty-actions" x-show="emptyActionsVisible"><button type="button" class="dw-button dw-button-primary" data-action="openUploadModal">Upload your first file</button><button type="button" class="dw-button" data-action="openNewFolder">Create a folder</button></div>
+                </div>
+            </section>
+        </div>
+        <div x-show="isUploading" class="upload-progress" x-transition>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><strong style="font-size:12px">Uploading files</strong><button type="button" data-action="cancelAllUploads" style="border:0;background:none;color:#9baac0;cursor:pointer;font-size:11px">Cancel all</button></div>
+            <template x-for="up in uploading" :key="up.id"><div :data-upload-id="up.id" style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px"><span x-text="up.name"></span><span x-text="up.progressText"></span></div><div style="height:5px;border-radius:8px;background:#263449;overflow:hidden"><div data-progress-fill style="height:100%;width:0;background:#55dce4"></div></div></div></template>
+        </div>
+    </main>
+    <!-- Modals -->
+    <template x-if="showUploadModal">
+      <div>
+        <div class="modal-backdrop" data-action="closeUploadModal"></div>
+        <div class="modal">
+            <div class="modal-content">
+                <div class="p-4 border-b border-border flex items-center justify-between">
+                    <h3 class="font-semibold">Upload Files</h3>
+                    <button type="button" data-action="closeUploadModal" class="btn-ghost p-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                </div>
+                <div class="p-4">
+                    <div class="drop-zone dw-drop-zone" x-ref="dropZone">
+                        <svg class="w-12 h-12 mx-auto text-slate-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                        <p class="text-slate-300">Drop files here or choose them from your device</p>
+                        <p class="text-xs text-slate-500 mt-1">Up to 25MB per file · encrypted in your browser</p>
+                        <button type="button" class="dw-button" style="margin-top:14px" data-action="chooseFiles">Choose files</button>
+                        <input type="file" multiple class="hidden dw-upload-input" x-ref="fileInput">
+                    </div>
+                    <div x-show="hasSelectedFiles" class="mt-4 space-y-2 max-h-60 overflow-y-auto">
+                        <template x-for="f in selectedFiles" :key="f.name">
+                            <div class="flex items-center justify-between p-2 bg-slate-800/50 rounded-lg">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <svg class="w-6 h-6 text-slate-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 002.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-medium truncate" x-text="f.name"></p>
+                                        <p class="text-xs text-slate-500" x-text="f.sizeLabel"></p>
+                                    </div>
+                                </div>
+                                <button type="button" data-action="removeSelectedFile" :data-file-id="f.id" class="text-slate-400 hover:text-red-400 p-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                            </div>
+                        </template>
+                        <button type="button" data-action="startUpload" class="btn-primary w-full mt-3" :disabled="isUploading">
+                            <span x-show="showUploadLabel">Upload <span x-text="selectedFileCount"></span> File(s)</span>
+                            <span x-show="isUploading">Uploading...</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </template>
+
+    <template x-if="showNewFolder">
+      <div>
+        <div class="modal-backdrop" data-action="closeNewFolder"></div>
+        <div class="modal">
+            <div class="modal-content">
+                <div class="p-4 border-b border-border flex items-center justify-between">
+                    <h3 class="font-semibold">New Folder</h3>
+                    <button type="button" data-action="closeNewFolder" class="btn-ghost p-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                </div>
+                <div class="p-4">
+                    <form id="dw-folder-form">
+                        <input type="hidden" id="dw-folder-parent">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-slate-300 mb-1.5">Folder Name</label>
+                            <input id="dw-folder-name" type="text" required class="input" placeholder="My Folder" autofocus maxlength="200">
+                        </div>
+                        <div class="flex gap-3 justify-end">
+                            <button type="button" data-action="closeNewFolder" class="btn-secondary">Cancel</button>
+                            <button type="submit" class="btn-primary">Create Folder</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+      </div>
+    </template>
+
+    <template x-if="showShareModal">
+      <div>
+        <div class="modal-backdrop" data-action="closeShareModal"></div>
+        <div class="modal">
+            <div class="modal-content max-w-md">
+                <div class="p-4 border-b border-border flex items-center justify-between">
+                    <h3 class="font-semibold">Share File</h3>
+                    <button type="button" data-action="closeShareModal" class="btn-ghost p-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></button>
+                </div>
+                <div class="p-4">
+                    <p class="text-sm text-slate-400 mb-4">Share <span class="font-mono text-cyan-300" x-text="shareFileName"></span> with:</p>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-slate-300 mb-1.5">Recipient Account ID</label>
+                        <input id="dw-share-recipient" type="text" class="input" placeholder="recipient-account-id" required>
+                    </div>
+                    <div class="flex gap-3 justify-end">
+                        <button type="button" data-action="closeShareModal" class="btn-secondary">Cancel</button>
+                        <button type="button" data-action="performShare" class="btn-primary" :disabled="sharing">Share</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </template>
+</div>
+
+<script>
+    function driveApp() {
+        return {
+            user: {{ user | tojson }},
+            currentView: 'files',
+            currentTitle: 'My files',
+            currentFolderId: null,
+            files: [],
+            folders: [],
+            sharedFiles: [],
+            loadingFiles: true,
+            loadError: '',
+            viewSubtitle: 'Organize and access your private files.',
+            viewMeta: 'Loading your drive…',
+            emptyVisible: false,
+            emptyTitle: 'Your drive is ready',
+            emptyDescription: 'Upload your first file to start building your private workspace.',
+            emptyActionsVisible: true,
+            currentFileCount: 0,
+            currentFileLabel: 'Files in this folder',
+            currentFolderCount: 0,
+            noFolders: true,
+            hasSelectedFiles: false,
+            selectedFileCount: 0,
+            isUploading: false,
+            showUploadLabel: true,
+            folderTree: [],
+            searchQuery: '',
+            showUploadModal: false,
+            showNewFolder: false,
+            showShareModal: false,
+            profileOpen: false,
+            shareFileId: null,
+            shareFileName: '',
+            shareRecipient: '',
+            sharing: false,
+            selectedFiles: [],
+            uploading: [],
+            dragActive: false,
+            newFolderName: '',
+            newFolderParent: null,
+            sidebarOpen: false,
+            debounceTimer: null,
+            sealKey: null,
+
+            get visibleFiles() {
+                const files = this.currentView === 'shared' ? this.sharedFiles : this.files;
+                const query = this.searchQuery.trim().toLowerCase();
+                return query ? files.filter(file => file.filename.toLowerCase().includes(query)) : files;
+            },
+
+            get visibleFolders() {
+                const query = this.searchQuery.trim().toLowerCase();
+                return this.currentView !== 'files' ? [] : (query ? this.folders.filter(folder => folder.name.toLowerCase().includes(query)) : this.folders);
+            },
+
+            updateViewLabels() {
+                const isFiles = this.currentView === 'files';
+                const count = this.visibleFiles.length + this.visibleFolders.length;
+                this.viewSubtitle = isFiles ? 'Organize and access your private files.' : 'Files other people have shared with you.';
+                this.viewMeta = this.loadingFiles ? 'Loading your drive…' : `${count} items`;
+                this.emptyVisible = !this.loadingFiles && !this.loadError && count === 0;
+                this.emptyTitle = this.searchQuery ? 'No matches found' : (isFiles ? 'Your drive is ready' : 'Nothing shared yet');
+                this.emptyDescription = this.searchQuery ? 'Try another name or clear your search.' : (isFiles ? 'Upload your first file to start building your private workspace.' : 'Files shared with you will show up here.');
+                this.emptyActionsVisible = isFiles && !this.searchQuery;
+                this.currentFileCount = isFiles ? this.files.length : this.sharedFiles.length;
+                this.currentFileLabel = isFiles ? 'Files in this folder' : 'Shared files';
+                this.currentFolderCount = isFiles ? this.folders.length : 0;
+                this.noFolders = this.folderTree.length === 0;
+                this.hasSelectedFiles = this.selectedFiles.length > 0;
+                this.selectedFileCount = this.selectedFiles.length;
+                this.isUploading = this.uploading.length > 0;
+                this.showUploadLabel = !this.isUploading;
+                document.querySelector('.dw-overlay')?.classList.toggle('visible', this.sidebarOpen);
+                document.querySelector('.dw-sidebar')?.classList.toggle('mobile-open', this.sidebarOpen);
+                document.querySelectorAll('[data-view-tab]').forEach(tab => tab.classList.toggle('active', tab.dataset.viewTab === this.currentView));
+                document.querySelectorAll('[data-nav-view]').forEach(link => link.classList.toggle('active', link.dataset.navView === this.currentView));
+            },
+
+            formatDate(timestamp) {
+                return DorianWall.formatDate(timestamp);
+            },
+
+            formatBytes(bytes) {
+                return DorianWall.formatBytes(bytes);
+            },
+
+            async init() {
+                await this.loadSealKey();
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('shared') === '1') {
+                    this.currentView = 'shared';
+                    this.currentTitle = 'Shared with me';
+                }
+                this.currentFolderId = params.get('folder');
+                this.updateViewLabels();
+                await this.refreshDrive();
+            },
+
+            async refreshDrive() {
+                await this.loadFolderTree();
+                if (this.currentView === 'shared') await this.loadSharedFiles();
+                else await this.loadFiles();
+            },
+
+            openNewFolder() {
+                this.newFolderName = '';
+                this.newFolderParent = this.currentFolderId;
+                this.showNewFolder = true;
+            },
+
+            closeNewFolder() {
+                this.showNewFolder = false;
+            },
+
+            toggleSidebar() {
+                this.sidebarOpen = !this.sidebarOpen;
+                this.updateViewLabels();
+            },
+
+            closeSidebar() {
+                this.sidebarOpen = false;
+                this.updateViewLabels();
+            },
+
+            toggleProfile() {
+                this.profileOpen = !this.profileOpen;
+            },
+
+            async loadSealKey() {
+                // Derive seal key from password stored in memory during login
+                // For now, we'll derive it when needed from the auth token
+                // In a real app, you'd store the password in memory or use a session key
+                this.sealKey = null; // Will be derived on-demand
+            },
+
+            async getSealKey() {
+                if (this.sealKey) return this.sealKey;
+                
+                // Derive from password - in real app, password would be in memory
+                // For demo, we'll prompt or use a session-derived key
+                // This is a limitation of the current implementation
+                return null;
+            },
+
+            async navigate(view, folderId = null) {
+                this.currentView = view;
+                this.currentTitle = view === 'shared' ? 'Shared with me' : 'My files';
+                this.currentFolderId = folderId;
+                this.searchQuery = '';
+                this.updateViewLabels();
+                const searchInput = document.getElementById('vault-search');
+                if (searchInput) searchInput.value = '';
+                window.history.replaceState({}, '', view === 'files' ? `/ui/drive${folderId ? '?folder=' + encodeURIComponent(folderId) : ''}` : '/ui/drive?shared=1');
+                if (view === 'shared') await this.loadSharedFiles();
+                else await this.loadFiles();
+            },
+
+            async loadFolderTree() {
+                try {
+                    const resp = await fetch('/drive/folders', { headers: this.authHeaders() });
+                    if (!resp.ok) throw new Error((await resp.json()).detail || 'Could not load folders');
+                    const { folders } = await resp.json();
+                    this.folderTree = (folders || []).map(folder => ({ ...folder, createdLabel: DorianWall.formatDate(folder.created) }));
+                    this.noFolders = this.folderTree.length === 0;
+                } catch (error) {
+                    this.loadError = error.message;
+                }
+            },
+
+            async loadFiles() {
+                this.loadingFiles = true;
+                this.loadError = '';
+                try {
+                    const query = this.currentFolderId ? `?folder_id=${encodeURIComponent(this.currentFolderId)}` : '';
+                    const resp = await fetch(`/drive/files${query}`, { headers: this.authHeaders() });
+                    if (!resp.ok) throw new Error((await resp.json()).detail || 'Could not load your files');
+                    const result = await resp.json();
+                    this.files = (result.files || []).map(file => ({ ...file, sizeLabel: DorianWall.formatBytes(file.size), createdLabel: DorianWall.formatDate(file.created), isOwned: true, isShared: false }));
+                    this.folders = (result.folders || []).map(folder => ({ ...folder, createdLabel: DorianWall.formatDate(folder.created) }));
+                } catch (error) {
+                    this.loadError = error.message;
+                } finally {
+                    this.loadingFiles = false;
+                    this.updateViewLabels();
+                }
+            },
+
+            async loadSharedFiles() {
+                this.loadingFiles = true;
+                this.loadError = '';
+                try {
+                    const resp = await fetch('/drive/shared', { headers: this.authHeaders() });
+                    if (!resp.ok) throw new Error((await resp.json()).detail || 'Could not load shared files');
+                    const result = await resp.json();
+                    this.sharedFiles = (result.files || []).map(file => ({ ...file, sizeLabel: DorianWall.formatBytes(file.size), createdLabel: DorianWall.formatDate(file.created), isOwned: false, isShared: true }));
+                } catch (error) {
+                    this.loadError = error.message;
+                } finally {
+                    this.loadingFiles = false;
+                    this.updateViewLabels();
+                }
+            },
+
+            authHeaders() {
+                const token = localStorage.getItem('auth_token');
+                return { 'Authorization': `Bearer ${token}` };
+            },
+
+            decodeBase64(value) {
+                const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
+                const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=');
+                return Uint8Array.from(atob(padded), character => character.charCodeAt(0));
+            },
+
+            async downloadFile(fileId, filename) {
+                let stage = 'loading the file key';
+                try {
+                    const keyResponse = await fetch(`/drive/files/${fileId}/key`, { headers: this.authHeaders() });
+                    if (!keyResponse.ok) throw new Error((await keyResponse.json()).detail || 'Could not load the file key');
+                    const grant = await keyResponse.json();
+                    const privateKey = await this.getOwnKemPrivateKey();
+                    stage = 'unlocking the file key';
+                    const fileKey = await this.unwrapFileKey(
+                        privateKey,
+                        this.decodeBase64(grant.kem_ciphertext_b64),
+                        this.decodeBase64(grant.wrapped_key_b64),
+                    );
+
+                    stage = 'downloading the encrypted file';
+                    const fileResponse = await fetch(`/drive/files/${fileId}`, { headers: this.authHeaders() });
+                    if (!fileResponse.ok) throw new Error((await fileResponse.json()).detail || 'Could not download the file');
+                    const encrypted = new Uint8Array(await fileResponse.arrayBuffer());
+                    if (encrypted.length < 13) throw new Error('The encrypted file is incomplete');
+                    const iv = encrypted.slice(0, 12);
+                    const ciphertext = encrypted.slice(12);
+                    const aesKey = await crypto.subtle.importKey('raw', fileKey, 'AES-GCM', false, ['decrypt']);
+                    stage = 'decrypting the file';
+                    const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, ciphertext);
+                    const blob = new Blob([plaintext], { type: fileResponse.headers.get('content-type') || 'application/octet-stream' });
+                    const link = document.createElement('a');
+                    const url = URL.createObjectURL(blob);
+                    link.href = url;
+                    link.download = filename;
+                    link.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                } catch (error) {
+                    if (error.name === 'OperationError' && stage === 'unlocking the file key') {
+                        DorianWall.showToast('This share has an invalid recipient key. Ask the file owner to share it again.', 'error');
+                    } else if (error.name === 'OperationError' && stage === 'decrypting the file') {
+                        DorianWall.showToast('File integrity check failed. The encrypted file may be damaged or its key grant may be outdated.', 'error');
+                    } else {
+                        DorianWall.showToast(error.message || 'Could not download file', 'error');
+                    }
+                }
+            },
+
+            async deleteFile(fileId) {
+                if (!confirm('Delete this file permanently?')) return;
+                try {
+                    const response = await fetch(`/drive/files/${fileId}`, { method: 'DELETE', headers: this.authHeaders() });
+                    if (!response.ok) throw new Error((await response.json()).detail || 'Could not delete file');
+                    DorianWall.showToast('File deleted', 'success');
+                    await this.refreshDrive();
+                } catch (error) {
+                    DorianWall.showToast(error.message || 'Could not delete file', 'error');
+                }
+            },
+
+            openUploadModal() {
+                this.showUploadModal = true;
+                this.selectedFiles = [];
+                this.uploading = [];
+                this.updateViewLabels();
+            },
+
+            closeUploadModal() {
+                if (this.uploading.length === 0) this.showUploadModal = false;
+            },
+
+            dragOver(e) {
+                e.preventDefault();
+                this.dragActive = true;
+                e.target.closest('.dw-drop-zone')?.classList.add('active');
+            },
+            dragLeave(e) {
+                e.preventDefault();
+                this.dragActive = false;
+                e.target.closest('.dw-drop-zone')?.classList.remove('active');
+            },
+            handleDrop(e) {
+                e.preventDefault();
+                this.dragActive = false;
+                e.target.closest('.dw-drop-zone')?.classList.remove('active');
+                this.addFiles(Array.from(e.dataTransfer.files));
+            },
+            handleFileSelect(e) {
+                this.addFiles(Array.from(e.target.files));
+                e.target.value = '';
+            },
+            addFiles(files) {
+                for (const f of files) {
+                    if (f.size > 25 * 1024 * 1024) {
+                        DorianWall.showToast(`${f.name}: exceeds 25MB limit`, 'error');
+                        continue;
+                    }
+                    if (!this.selectedFiles.some(sf => sf.name === f.name && sf.size === f.size)) {
+                        this.selectedFiles.push({ id: crypto.randomUUID(), file: f, name: f.name, size: f.size, sizeLabel: DorianWall.formatBytes(f.size) });
+                    }
+                }
+                this.updateViewLabels();
+            },
+            removeFile(f) {
+                this.selectedFiles = this.selectedFiles.filter(sf => sf.id !== f.id);
+                this.updateViewLabels();
+            },
+
+            async startUpload() {
+                if (!this.selectedFiles.length) return;
+                
+                for (const f of this.selectedFiles) {
+                    const uploadId = f.id;
+                    this.uploading.push({ id: uploadId, name: f.name, progress: 0, progressText: '0%' });
+                    this.updateViewLabels();
+                    this.selectedFiles = this.selectedFiles.filter(sf => sf.id !== uploadId);
+
+                    try {
+                        // Generate file key
+                        const fileKey = crypto.getRandomValues(new Uint8Array(32));
+                        
+                        // Encrypt file in browser
+                        const { nonce, ciphertext } = await this.encryptFile(fileKey, f.file);
+                        
+                        // Get recipient KEM keys (self + shares)
+                        const kemPub = await this.getOwnKemPublicKey();
+                        const { kemCiphertext, wrappedKey } = await this.wrapFileKey(fileKey, kemPub);
+                        
+                        // Upload
+                        const formData = new FormData();
+                        formData.append('file', new Blob([new Uint8Array([...nonce, ...ciphertext])]), f.name);
+                        formData.append('kem_ciphertext_b64', btoa(String.fromCharCode(...kemCiphertext)));
+                        formData.append('wrapped_key_b64', btoa(String.fromCharCode(...wrappedKey)));
+                        formData.append('filename', f.name);
+                        formData.append('content_type', f.file.type || 'application/octet-stream');
+                        if (this.currentFolderId) formData.append('folder_id', this.currentFolderId);
+
+                        const xhr = new XMLHttpRequest();
+                        xhr.upload.onprogress = (e) => {
+                            if (e.lengthComputable) {
+                                const up = this.uploading.find(u => u.id === uploadId);
+                                if (up) {
+                                    up.progress = Math.round((e.loaded / e.total) * 100);
+                                    up.progressText = `${up.progress}%`;
+                                    const row = document.querySelector(`[data-upload-id="${CSS.escape(uploadId)}"]`);
+                                    if (row) row.querySelector('[data-progress-fill]')?.style.setProperty('width', up.progressText);
+                                }
+                            }
+                        };
+                        
+                        await new Promise((resolve, reject) => {
+                            xhr.open('POST', '/drive/upload');
+                            xhr.setRequestHeader('Authorization', `Bearer ${localStorage.getItem('auth_token')}`);
+                            xhr.onload = () => {
+                                if (xhr.status >= 200 && xhr.status < 300) resolve(JSON.parse(xhr.responseText));
+                                else reject(new Error(JSON.parse(xhr.responseText).detail || 'Upload failed'));
+                            };
+                            xhr.onerror = () => reject(new Error('Network error'));
+                            xhr.send(formData);
+                        });
+
+                        DorianWall.showToast(`${f.name} uploaded`, 'success');
+                    } catch (e) {
+                        DorianWall.showToast(`${f.name}: ${e.message}`, 'error');
+                    } finally {
+                        this.uploading = this.uploading.filter(u => u.id !== uploadId);
+                        this.updateViewLabels();
+                    }
+                }
+                await this.refreshDrive();
+            },
+
+            cancelAllUploads() {
+                this.uploading = [];
+                this.selectedFiles = [];
+                this.updateViewLabels();
+            },
+
+            // Crypto helpers using @noble/post-quantum
+            async encryptFile(key, file) {
+                const iv = crypto.getRandomValues(new Uint8Array(12));
+                const data = await file.arrayBuffer();
+                const cryptoKey = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['encrypt']);
+                const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cryptoKey, data);
+                return { nonce: iv, ciphertext: new Uint8Array(encrypted) };
+            },
+            async getOwnKemPrivateKey() {
+                // Load private key from sessionStorage (set during login)
+                const stored = sessionStorage.getItem('kem_priv');
+                if (!stored) throw new Error('No KEM identity found. Please re-login.');
+                return Uint8Array.from(atob(stored), c => c.charCodeAt(0));
+            },
+            async getOwnKemPublicKey() {
+                // Derive public key from private key
+                const priv = await this.getOwnKemPrivateKey();
+                const { ml_kem768: mlKem768 } = await import('https://esm.sh/@noble/post-quantum@0.7.1/ml-kem');
+                return mlKem768.getPublicKey(priv);
+            },
+            async wrapFileKey(fileKey, kemPub) {
+                const { ml_kem768: mlKem768 } = await import('https://esm.sh/@noble/post-quantum@0.7.1/ml-kem');
+                const kemCiphertext = mlKem768.encapsulate(kemPub);
+                // Derive wrapping key from shared secret
+                const wrapKey = await crypto.subtle.deriveKey(
+                    { name: 'HKDF', hash: 'SHA-384', salt: kemCiphertext.cipherText, info: new TextEncoder().encode('wrap') },
+                    await crypto.subtle.importKey('raw', kemCiphertext.sharedSecret, 'HKDF', false, ['deriveKey']),
+                    { name: 'AES-GCM', length: 256 },
+                    false,
+                    ['encrypt']
+                );
+                const nonce = crypto.getRandomValues(new Uint8Array(12));
+                const wrapped = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, wrapKey, fileKey);
+                return { 
+                    kemCiphertext: kemCiphertext.cipherText, 
+                    wrappedKey: new Uint8Array([...nonce, ...new Uint8Array(wrapped)]) 
+                };
+            },
+            async unwrapFileKey(kemPrivateKey, kemCiphertext, wrappedKey) {
+                const { ml_kem768: mlKem768 } = await import('https://esm.sh/@noble/post-quantum@0.7.1/ml-kem');
+                const sharedSecret = mlKem768.decapsulate(kemCiphertext, kemPrivateKey);
+                const wrapKey = await crypto.subtle.deriveKey(
+                    { name: 'HKDF', hash: 'SHA-384', salt: kemCiphertext, info: new TextEncoder().encode('wrap') },
+                    await crypto.subtle.importKey('raw', sharedSecret, 'HKDF', false, ['deriveKey']),
+                    { name: 'AES-GCM', length: 256 },
+                    false,
+                    ['decrypt']
+                );
+                const nonce = wrappedKey.slice(0, 12);
+                const ciphertext = wrappedKey.slice(12);
+                return await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, wrapKey, ciphertext);
+            },
+
+            async createFolder() {
+                const nameField = document.getElementById('dw-folder-name');
+                if (nameField) this.newFolderName = nameField.value;
+                if (!this.newFolderName.trim()) return;
+                try {
+                    const resp = await fetch('/drive/folders', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
+                        body: JSON.stringify({ name: this.newFolderName, parent_id: this.newFolderParent || null })
+                    });
+                    if (!resp.ok) throw new Error((await resp.json()).detail);
+                    DorianWall.showToast('Folder created', 'success');
+                    this.showNewFolder = false;
+                    this.newFolderName = '';
+                    this.newFolderParent = null;
+                    if (nameField) nameField.value = '';
+                    await this.refreshDrive();
+                } catch (e) {
+                    DorianWall.showToast(e.message, 'error');
+                }
+            },
+
+            openShareModal(fileId, fileName) {
+                this.shareFileId = fileId;
+                this.shareFileName = fileName;
+                this.shareRecipient = '';
+                this.showShareModal = true;
+            },
+            closeShareModal() {
+                this.showShareModal = false;
+                this.shareFileId = null;
+            },
+            removeSelectedFile(fileId) {
+                const selected = this.selectedFiles.find(file => file.id === fileId);
+                if (selected) this.removeFile(selected);
+            },
+            async performShare() {
+                const recipientField = document.getElementById('dw-share-recipient');
+                if (recipientField) this.shareRecipient = recipientField.value.trim();
+                else this.shareRecipient = (this.shareRecipient || '').trim();
+                if (!this.shareRecipient.trim()) return;
+                this.sharing = true;
+                try {
+                    // Get recipient's KEM public key
+                    const kemResp = await fetch(`/accounts/${encodeURIComponent(this.shareRecipient)}/kem-key`, { headers: this.authHeaders() });
+                    if (!kemResp.ok) {
+                        const errorBody = await kemResp.json().catch(() => ({}));
+                        if (kemResp.status === 401) {
+                            throw new Error('Your sign-in session has expired. Sign in again, then share the file.');
+                        }
+                        if (kemResp.status === 404) {
+                            throw new Error(errorBody.detail || 'Recipient account or its ML-KEM public key was not found.');
+                        }
+                        throw new Error(errorBody.detail || `Could not look up recipient (HTTP ${kemResp.status}).`);
+                    }
+                    const { kem_public_key_b64 } = await kemResp.json();
+                    
+                    // Open our grant, then create a recipient-specific KEM grant.
+                    const keyResp = await fetch(`/drive/files/${this.shareFileId}/key`, { headers: this.authHeaders() });
+                    if (!keyResp.ok) throw new Error((await keyResp.json()).detail || 'Could not load the file key');
+                    const ownerGrant = await keyResp.json();
+                    const ownerPrivateKey = await this.getOwnKemPrivateKey();
+                    const fileKey = await this.unwrapFileKey(
+                        ownerPrivateKey,
+                        this.decodeBase64(ownerGrant.kem_ciphertext_b64),
+                        this.decodeBase64(ownerGrant.wrapped_key_b64),
+                    );
+                    const recipientPublicKey = this.decodeBase64(kem_public_key_b64);
+                    const recipientGrant = await this.wrapFileKey(new Uint8Array(fileKey), recipientPublicKey);
+
+                    const shareResp = await fetch(`/drive/files/${this.shareFileId}/share`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', ...this.authHeaders() },
+                        body: JSON.stringify({
+                            account_id: this.shareRecipient,
+                            kem_ciphertext_b64: btoa(String.fromCharCode(...recipientGrant.kemCiphertext)),
+                            wrapped_key_b64: btoa(String.fromCharCode(...recipientGrant.wrappedKey))
+                        })
+                    });
+                    if (!shareResp.ok) throw new Error((await shareResp.json()).detail);
+                    
+                    DorianWall.showToast('File shared', 'success');
+                    this.closeShareModal();
+                } catch (e) {
+                    DorianWall.showToast(e.message, 'error');
+                } finally {
+                    this.sharing = false;
+                }
+            },
+
+            async signOut() {
+                const token = localStorage.getItem('auth_token');
+                await fetch('/session/logout', { method: 'POST', headers: { 'Authorization': `Bearer ${token}` } });
+                localStorage.removeItem('auth_token');
+                window.location.href = '/ui/login';
+            }
+        };
+    }
+
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('driveApp', driveApp);
+        const root = document.querySelector('.dw-shell');
+        const app = () => root ? Alpine.$data(root) : null;
+        document.addEventListener('click', event => {
+            const actionElement = event.target.closest('[data-action]');
+            const state = app();
+            if (state && actionElement) {
+                switch (actionElement.dataset.action) {
+                    case 'openUploadModal': state.openUploadModal(); break;
+                    case 'closeUploadModal': state.closeUploadModal(); break;
+                    case 'openNewFolder': state.openNewFolder(); state.closeSidebar(); break;
+                    case 'closeNewFolder': state.closeNewFolder(); break;
+                    case 'navigateFiles': state.closeSidebar(); state.navigate('files'); break;
+                    case 'navigateShared': state.closeSidebar(); state.navigate('shared'); break;
+                    case 'navigateFolder': state.closeSidebar(); state.navigate('files', actionElement.dataset.folderId); break;
+                    case 'toggleSidebar': state.toggleSidebar(); break;
+                    case 'closeSidebar': state.closeSidebar(); break;
+                    case 'toggleProfile': state.toggleProfile(); break;
+                    case 'signOut': state.signOut(); break;
+                    case 'chooseFiles': actionElement.closest('.modal')?.querySelector('.dw-upload-input')?.click(); break;
+                    case 'startUpload': state.startUpload(); break;
+                    case 'cancelAllUploads': state.cancelAllUploads(); break;
+                    case 'removeSelectedFile': state.removeSelectedFile(actionElement.dataset.fileId); break;
+                    case 'openShareModal': state.openShareModal(actionElement.dataset.fileId, actionElement.dataset.filename); break;
+                    case 'closeShareModal': state.closeShareModal(); break;
+                    case 'performShare': state.performShare(); break;
+                    case 'downloadFile': state.downloadFile(actionElement.dataset.fileId, actionElement.dataset.filename); break;
+                    case 'deleteFile': state.deleteFile(actionElement.dataset.fileId); break;
+                }
+            }
+            if (state && !event.target.closest('.dw-profile-wrap')) state.profileOpen = false;
+            const modal = event.target.closest('.modal');
+            if (state && modal && event.target === modal) {
+                if (state.showUploadModal) state.closeUploadModal();
+                else if (state.showNewFolder) state.closeNewFolder();
+                else if (state.showShareModal) state.closeShareModal();
+            }
+        });
+        document.addEventListener('submit', event => {
+            if (event.target.id !== 'dw-folder-form') return;
+            event.preventDefault();
+            app()?.createFolder();
+        });
+        document.getElementById('vault-search')?.addEventListener('input', event => {
+            if (app()) {
+                app().searchQuery = event.target.value;
+                app().updateViewLabels();
+            }
+        });
+        document.addEventListener('change', event => {
+            if (event.target.matches('.dw-upload-input') && app()) app().handleFileSelect(event);
+        });
+        document.addEventListener('dragover', event => {
+            if (!event.target.closest('.dw-drop-zone')) return;
+            event.preventDefault();
+            app()?.dragOver(event);
+        });
+        document.addEventListener('dragleave', event => {
+            if (!event.target.closest('.dw-drop-zone')) return;
+            app()?.dragLeave(event);
+        });
+        document.addEventListener('drop', event => {
+            if (!event.target.closest('.dw-drop-zone')) return;
+            event.preventDefault();
+            app()?.handleDrop(event);
+        });
+    });
+</script>
+{% endblock %}

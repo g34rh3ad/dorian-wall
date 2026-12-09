@@ -1,0 +1,505 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account - The Dorian Wall{% endblock %}
+
+{% block extra_head %}
+<style>
+    .register-page {
+        position: relative;
+        isolation: isolate;
+        background:
+            radial-gradient(ellipse at 14% 18%, rgba(8, 145, 178, .16), transparent 36%),
+            radial-gradient(ellipse at 88% 82%, rgba(37, 99, 235, .15), transparent 34%),
+            #080d18;
+    }
+    .register-page::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-image: linear-gradient(rgba(148, 163, 184, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .035) 1px, transparent 1px);
+        background-size: 44px 44px;
+        content: "";
+        mask-image: linear-gradient(to bottom right, black, transparent 78%);
+    }
+    .register-layout { width: min(1120px, 100%); margin: 0 auto; }
+    .register-brand-mark { box-shadow: 0 0 32px rgba(6, 182, 212, .28); }
+    .register-card { background: rgba(15, 23, 42, .82); border: 1px solid rgba(148, 163, 184, .16); box-shadow: 0 28px 100px rgba(0, 0, 0, .38); backdrop-filter: blur(18px); }
+    .register-input { background: rgba(2, 6, 23, .55); border-color: rgba(148, 163, 184, .22); }
+    .register-steps { box-shadow: 0 0 70px rgba(6, 182, 212, .1), inset 0 0 40px rgba(6, 182, 212, .06); }
+    @media (max-width: 767px) {
+        .register-showcase { display: none; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main id="main-content" class="register-page min-h-screen px-5 py-7 sm:px-8 sm:py-10">
+    <div class="register-layout">
+        <header class="mb-10 flex items-center justify-between lg:mb-14">
+            <a href="/ui" class="inline-flex items-center gap-3">
+                <span class="register-brand-mark flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600">
+                    <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </span>
+                <span>
+                    <span class="block text-lg font-semibold tracking-tight text-white">The Dorian Wall</span>
+                    <span class="block text-[10px] font-medium uppercase tracking-[.24em] text-slate-500">Private cloud storage</span>
+                </span>
+            </a>
+            <a href="/ui/login" class="hidden text-sm text-slate-400 transition hover:text-white sm:inline-flex sm:items-center sm:gap-2">
+                Already have an account? <span class="font-semibold text-cyan-300">Sign in</span>
+            </a>
+        </header>
+
+        <div class="grid items-start gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
+            <section class="register-showcase hidden md:block pt-4 lg:pt-8">
+                <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200">
+                    <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_#67e8f9]"></span>
+                    Start with privacy built in
+                </div>
+                <h1 class="max-w-xl text-4xl font-semibold leading-[1.12] tracking-tight text-white lg:text-5xl">Create a vault that only you can unlock.</h1>
+                <p class="mt-5 max-w-lg text-base leading-7 text-slate-400">Your browser creates your identity and encryption keys. Your secret keys stay on this device, sealed with your password.</p>
+
+                <div class="register-steps mt-10 max-w-lg rounded-3xl border border-cyan-300/10 bg-slate-900/35 p-6 sm:p-7">
+                    <div class="flex items-center gap-4">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-400/10 text-sm font-semibold text-cyan-200">01</span>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-100">Choose your account ID</p>
+                            <p class="mt-1 text-xs leading-5 text-slate-500">Use letters, numbers, dots, dashes, or underscores.</p>
+                        </div>
+                    </div>
+                    <div class="ml-5 h-8 border-l border-dashed border-slate-700"></div>
+                    <div class="flex items-center gap-4">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-300/20 bg-blue-400/10 text-sm font-semibold text-blue-200">02</span>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-100">Generate your keys</p>
+                            <p class="mt-1 text-xs leading-5 text-slate-500">ML-DSA-65 signs your identity; ML-KEM-768 wraps file keys.</p>
+                        </div>
+                    </div>
+                    <div class="ml-5 h-8 border-l border-dashed border-slate-700"></div>
+                    <div class="flex items-center gap-4">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-300/20 bg-emerald-400/10 text-sm font-semibold text-emerald-200">03</span>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-100">Keep your identity safe</p>
+                            <p class="mt-1 text-xs leading-5 text-slate-500">Your password protects the key backup stored in this browser.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3 text-xs text-slate-400">
+                    <span class="rounded-full border border-slate-700/80 bg-slate-900/60 px-3 py-2 font-mono text-cyan-200">ML-DSA-65</span>
+                    <span class="rounded-full border border-slate-700/80 bg-slate-900/60 px-3 py-2 font-mono text-blue-200">ML-KEM-768</span>
+                    <span class="rounded-full border border-slate-700/80 bg-slate-900/60 px-3 py-2">Encrypted locally</span>
+                </div>
+            </section>
+
+            <section class="register-card rounded-2xl p-6 sm:p-8">
+                <div class="mb-7">
+                    <p class="text-xs font-semibold uppercase tracking-[.22em] text-cyan-300">Create your account</p>
+                    <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Your private drive starts here</h2>
+                    <p class="mt-2 text-sm leading-6 text-slate-400">Set up your login and generate your browser identity.</p>
+                </div>
+
+                <div id="account_exists" hidden role="status" class="mb-5 rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-100">
+                    <p class="font-medium">This account ID is already registered.</p>
+                    <p class="mt-1 text-amber-100/75">Sign in to the existing account. If this is a new browser, import its identity backup first.</p>
+                    <a id="account_sign_in" href="/ui/login" class="mt-3 inline-flex font-semibold text-cyan-200 underline decoration-cyan-200/40 underline-offset-4 hover:text-cyan-100">Continue to sign in</a>
+                </div>
+
+                <form id="register_form" class="space-y-5">
+                    <div>
+                        <label for="account_id" class="mb-2 block text-sm font-medium text-slate-300">Account ID</label>
+                        <div class="relative">
+                            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8zm10 10v-2a4 4 0 00-3-3.87m-1-11.13a4 4 0 010 7.75"/>
+                            </svg>
+                            <input type="text" id="account_id" required class="register-input input pl-11" placeholder="your-account-id" autocomplete="username" pattern="^[A-Za-z0-9][A-Za-z0-9_.\-]{0,63}$">
+                        </div>
+                        <p class="mt-1.5 text-xs text-slate-500">1–64 characters. You cannot change this later.</p>
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex items-center justify-between">
+                            <label for="password" class="block text-sm font-medium text-slate-300">Password</label>
+                            <span class="text-xs text-slate-500">12 characters minimum</span>
+                        </div>
+                        <div class="relative">
+                            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M7 10V7a5 5 0 0110 0v3m-11 0h12a2 2 0 012 2v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7a2 2 0 012-2zm5 4v3"/>
+                            </svg>
+                            <input type="password" id="password" required class="register-input input pl-11 pr-14" placeholder="Create a strong password" autocomplete="new-password" minlength="12">
+                            <button type="button" data-toggle-password="password" class="absolute inset-y-0 right-0 rounded-r-lg px-4 text-xs font-medium text-slate-500 transition hover:text-cyan-200" title="Show or hide password" aria-pressed="false">
+                                <span>Show</span>
+                            </button>
+                        </div>
+                        <div id="password_meter" hidden class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-700/80">
+                            <div id="password_meter_fill" class="h-full rounded-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-400 transition-all duration-300" style="width:0%"></div>
+                        </div>
+                        <p id="password_hint" class="mt-1.5 text-xs text-slate-500">Enter a password</p>
+                    </div>
+
+                    <div>
+                        <label for="confirm_password" class="mb-2 block text-sm font-medium text-slate-300">Confirm password</label>
+                        <div class="relative">
+                            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9 12l2 2 4-4m5 2a8 8 0 11-16 0 8 8 0 0116 0z"/>
+                            </svg>
+                            <input type="password" id="confirm_password" required class="register-input input pl-11 pr-14" placeholder="Enter your password again" autocomplete="new-password">
+                            <button type="button" data-toggle-password="confirm_password" class="absolute inset-y-0 right-0 rounded-r-lg px-4 text-xs font-medium text-slate-500 transition hover:text-cyan-200" title="Show or hide confirmation" aria-pressed="false">
+                                <span>Show</span>
+                            </button>
+                        </div>
+                        <p id="password_match" hidden class="mt-1.5 text-xs"></p>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-700/80 bg-slate-950/35 p-4">
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-300/15 bg-cyan-400/10 text-cyan-200">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6l7-3z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M9.5 12l1.7 1.7 3.5-3.7"/></svg>
+                            </span>
+                            <div>
+                                <p class="text-sm font-medium text-slate-200">Keys generated on this device</p>
+                                <p class="mt-1 text-xs leading-5 text-slate-500">ML-DSA-65 for identity signing and ML-KEM-768 for file key wrapping. Secret keys are encrypted with your password before local storage.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="group flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-950/40 transition hover:from-cyan-400 hover:to-blue-500 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:cursor-wait disabled:opacity-60">
+                        <span>Create account</span>
+                        <span data-loading-arrow aria-hidden="true" class="transition group-hover:translate-x-1">→</span>
+                        <svg data-loading-spinner hidden class="h-4 w-4 animate-spin" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+                    </button>
+                </form>
+
+                <div class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-500 sm:hidden">
+                    <span>Already have an account?</span><a href="/ui/login" class="font-semibold text-cyan-300">Sign in</a>
+                </div>
+
+                <p class="mt-6 flex items-center justify-center gap-2 text-[11px] text-slate-600">
+                    <svg class="h-3.5 w-3.5 text-emerald-400/80" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Your private keys are never sent to the server
+                </p>
+            </section>
+        </div>
+    </div>
+    <footer class="mx-auto mt-8 max-w-6xl text-center text-xs text-slate-500">
+        <a href="/ui/security" class="font-medium text-cyan-300 hover:text-cyan-200">Cybersecurity policies</a>
+    </footer>
+</main>
+
+<script>
+    function decodeBase64UrlToBytes(value) {
+        const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
+        const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=');
+        return Uint8Array.from(atob(padded), character => character.charCodeAt(0));
+    }
+
+    function registerForm() {
+        return {
+            account_id: '',
+            password: '',
+            confirm_password: '',
+            loading: false,
+            accountExists: false,
+            showPassword: false,
+            showConfirmPassword: false,
+
+            get signInUrl() {
+                return `/ui/login?account_id=${encodeURIComponent(this.account_id)}`;
+            },
+
+            get passwordStrength() {
+                if (!this.password) return 0;
+                const length = Array.from(this.password).length;
+                let score = 0;
+                if (length >= 12) score += 25;
+                if (length >= 20) score += 15;
+                if (/[A-Z]/.test(this.password)) score += 15;
+                if (/[a-z]/.test(this.password)) score += 15;
+                if (/[0-9]/.test(this.password)) score += 15;
+                if (/[^A-Za-z0-9]/.test(this.password)) score += 15;
+                return Math.min(100, score);
+            },
+
+            get passwordHint() {
+                if (!this.password) return 'Enter a password';
+                if (Array.from(this.password).length < 12) return 'At least 12 characters required';
+                if (this.passwordStrength < 40) return 'Weak — add uppercase, numbers, symbols';
+                if (this.passwordStrength < 70) return 'Fair — could be stronger';
+                return 'Strong password';
+            },
+
+            async register() {
+                console.log('🔐 Register function called');
+                this.accountExists = false;
+                setAccountExists(false);
+                const accountField = document.getElementById('account_id');
+                const passwordField = document.getElementById('password');
+                const confirmationField = document.getElementById('confirm_password');
+                if (accountField) this.account_id = accountField.value;
+                if (passwordField) this.password = passwordField.value;
+                if (confirmationField) this.confirm_password = confirmationField.value;
+
+                const passwordLength = Array.from(this.password).length;
+                if (this.password !== this.confirm_password) {
+                    DorianWall.showToast('Enter the same password in both fields, with the same capitalization and spacing.', 'error');
+                    confirmationField?.focus();
+                    return;
+                }
+                if (passwordLength < 12) {
+                    DorianWall.showToast('Password must be at least 12 characters', 'error');
+                    return;
+                }
+                this.loading = true;
+                setFormLoading(document.getElementById('register_form'), true);
+                DorianWall.showToast('Generating quantum-resistant keys...', 'info');
+
+                try {
+                    if (!(await cryptoLibraryReady)) {
+                        throw new Error('Crypto library unavailable');
+                    }
+                    console.log('🔑 Generating ML-KEM-768 keypair...');
+                    const kem = new NobleKEM();
+                    const { publicKey: kemPub, privateKey: kemPriv } = await kem.generateKeyPair();
+                    console.log('✅ ML-KEM-768 generated:', kemPub.length, 'bytes public,', kemPriv.length, 'bytes private');
+                    
+                    console.log('🔑 Generating ML-DSA-65 keypair...');
+                    const sig = new NobleSig();
+                    const { publicKey: sigPub, privateKey: sigPriv } = await sig.generateKeyPair();
+                    console.log('✅ ML-DSA-65 generated:', sigPub.length, 'bytes public,', sigPriv.length, 'bytes private');
+
+                    // Store private keys sealed with password
+                    console.log('🔐 Sealing private keys with password...');
+                    const sealKey = await this.deriveSealKey(this.password);
+                    const sealedKem = await this.sealKey(kemPriv, sealKey);
+                    const sealedSig = await this.sealKey(sigPriv, sealKey);
+                    const sealedKemB64 = btoa(String.fromCharCode(...sealedKem));
+                    const sealedSigB64 = btoa(String.fromCharCode(...sealedSig));
+
+                    // Register with server
+                    console.log('📡 Registering with server...');
+                    const resp = await fetch('/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            account_id: this.account_id,
+                            password: this.password,
+                            sig_public_key_b64: btoa(String.fromCharCode(...sigPub)),
+                            kem_public_key_b64: btoa(String.fromCharCode(...kemPub))
+                        })
+                    });
+                    console.log('📡 Server response:', resp.status);
+
+                    if (resp.status === 409) {
+                        this.accountExists = true;
+                        setAccountExists(true, this.account_id);
+                        DorianWall.showToast('This account ID is already registered. Sign in instead.', 'error');
+                        return;
+                    }
+
+                    if (!resp.ok) {
+                        const err = await resp.json();
+                        throw new Error(err.detail || 'Registration failed');
+                    }
+
+                    // Save the encrypted identity only after the server accepted this account.
+                    localStorage.setItem(`kem_priv_${this.account_id}`, sealedKemB64);
+                    localStorage.setItem(`sig_priv_${this.account_id}`, sealedSigB64);
+                    console.log('✅ Registration successful!');
+
+                    // Complete the same challenge-signature login flow immediately.
+                    try {
+                        const initResp = await fetch('/session/init', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                account_id: this.account_id,
+                                kem_public_key_b64: btoa(String.fromCharCode(...kemPub))
+                            })
+                        });
+                        if (!initResp.ok) {
+                            const err = await initResp.json();
+                            throw new Error(err.detail || 'Could not start sign-in');
+                        }
+
+                        const { session_id, challenge_b64 } = await initResp.json();
+                        const challenge = decodeBase64UrlToBytes(challenge_b64);
+                        const signature = await sig.sign(sigPriv, challenge);
+                        const authResp = await fetch('/session/auth', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                session_id,
+                                password: this.password,
+                                signature_b64: btoa(String.fromCharCode(...signature))
+                            })
+                        });
+                        if (!authResp.ok) {
+                            const err = await authResp.json();
+                            throw new Error(err.detail || 'Could not sign in automatically');
+                        }
+
+                        const { token } = await authResp.json();
+                        localStorage.setItem('auth_token', token);
+                        sessionStorage.setItem('sig_priv', btoa(String.fromCharCode(...sigPriv)));
+                        sessionStorage.setItem('kem_priv', btoa(String.fromCharCode(...kemPriv)));
+                        const tokenPayload = JSON.parse(new TextDecoder().decode(decodeBase64UrlToBytes(token.split('.')[0])));
+                        const destination = (tokenPayload.scope || []).includes('admin') ? '/admin' : '/ui/drive';
+                        DorianWall.showToast('Account created. Opening your workspace...', 'success');
+                        setTimeout(() => window.location.href = destination, 600);
+                    } catch (signInError) {
+                        console.error('Automatic sign-in failed after registration:', signInError);
+                        DorianWall.showToast(`Account created, but sign-in failed: ${signInError.message}`, 'error');
+                        setTimeout(() => window.location.href = '/ui/login', 1800);
+                    }
+                } catch (e) {
+                    console.error('❌ Registration error:', e);
+                    DorianWall.showToast(e.message, 'error');
+                } finally {
+                    this.loading = false;
+                    setFormLoading(document.getElementById('register_form'), false);
+                }
+            },
+
+            async deriveSealKey(password) {
+                const enc = new TextEncoder();
+                const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+                return crypto.subtle.deriveKey(
+                    { name: 'PBKDF2', salt: enc.encode('dorian-wall-seal'), iterations: 600000, hash: 'SHA-384' },
+                    keyMaterial,
+                    { name: 'AES-GCM', length: 256 },
+                    false,
+                    ['encrypt', 'decrypt']
+                );
+            },
+
+            async sealKey(keyBytes, sealKey) {
+                const iv = crypto.getRandomValues(new Uint8Array(12));
+                const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, sealKey, keyBytes);
+                return new Uint8Array([...iv, ...new Uint8Array(encrypted)]);
+            }
+        };
+    }
+
+    // Load @noble/post-quantum from esm.sh CDN (import submodules) with error handling
+    let mlKem768, mlDsa65;
+    const cryptoLibraryReady = (async () => {
+        try {
+            const [kemModule, sigModule] = await Promise.all([
+                import('https://esm.sh/@noble/post-quantum@0.7.1/ml-kem'),
+                import('https://esm.sh/@noble/post-quantum@0.7.1/ml-dsa')
+            ]);
+            mlKem768 = kemModule.ml_kem768;
+            mlDsa65 = sigModule.ml_dsa65;
+            if (!mlKem768?.keygen || !mlDsa65?.keygen) {
+                throw new Error('The crypto library did not provide the required algorithms');
+            }
+            console.log('✅ @noble/post-quantum loaded successfully');
+            return true;
+        } catch (e) {
+            console.error('❌ Failed to load @noble/post-quantum from CDN:', e);
+            DorianWall.showToast('Failed to load crypto library. Check internet connection.', 'error');
+            return false;
+        }
+    })();
+
+    // NobleKEM wrapper for ML-KEM-768
+    class NobleKEM {
+        async generateKeyPair() {
+            const keys = mlKem768.keygen();
+            return { 
+                publicKey: keys.publicKey, 
+                privateKey: keys.secretKey 
+            };
+        }
+        async decapsulate(privateKey, ciphertext) {
+            return mlKem768.decapsulate(ciphertext, privateKey);
+        }
+    }
+
+    // NobleSig wrapper for ML-DSA-65
+    class NobleSig {
+        async generateKeyPair() {
+            const keys = mlDsa65.keygen();
+            return { 
+                publicKey: keys.publicKey, 
+                privateKey: keys.secretKey 
+            };
+        }
+        async sign(privateKey, message) {
+            return mlDsa65.sign(message, privateKey);
+        }
+        async verify(publicKey, message, signature) {
+            return mlDsa65.verify(signature, message, publicKey);
+        }
+    }
+
+    function setFormLoading(form, loading) {
+        if (!form) return;
+        const button = form.querySelector('[type="submit"]');
+        if (!button) return;
+        button.disabled = loading;
+        button.setAttribute('aria-busy', String(loading));
+        form.querySelector('[data-loading-arrow]')?.toggleAttribute('hidden', loading);
+        form.querySelector('[data-loading-spinner]')?.toggleAttribute('hidden', !loading);
+    }
+
+    function setAccountExists(exists, accountId = '') {
+        const notice = document.getElementById('account_exists');
+        if (notice) notice.hidden = !exists;
+        const link = document.getElementById('account_sign_in');
+        if (link) link.href = `/ui/login?account_id=${encodeURIComponent(accountId)}`;
+    }
+
+    function updatePasswordFeedback() {
+        const password = document.getElementById('password').value;
+        const confirmation = document.getElementById('confirm_password').value;
+        const length = Array.from(password).length;
+        let score = 0;
+        if (length >= 12) score += 25;
+        if (length >= 20) score += 15;
+        if (/[A-Z]/.test(password)) score += 15;
+        if (/[a-z]/.test(password)) score += 15;
+        if (/[0-9]/.test(password)) score += 15;
+        if (/[^A-Za-z0-9]/.test(password)) score += 15;
+        score = Math.min(100, score);
+
+        const meter = document.getElementById('password_meter');
+        const fill = document.getElementById('password_meter_fill');
+        const hint = document.getElementById('password_hint');
+        meter.hidden = length === 0;
+        fill.style.width = `${score}%`;
+        hint.textContent = !length ? 'Enter a password'
+            : length < 12 ? 'At least 12 characters required'
+            : score < 40 ? 'Weak — add uppercase, numbers, symbols'
+            : score < 70 ? 'Fair — could be stronger'
+            : 'Strong password';
+
+        const match = document.getElementById('password_match');
+        match.hidden = confirmation.length === 0;
+        match.textContent = password === confirmation ? 'Passwords match' : 'Passwords do not match';
+        match.classList.toggle('text-emerald-400', password === confirmation);
+        match.classList.toggle('text-amber-400', password !== confirmation);
+    }
+
+    const registerController = registerForm();
+    const registerFormElement = document.getElementById('register_form');
+    registerFormElement?.addEventListener('submit', event => {
+        event.preventDefault();
+        void registerController.register();
+    });
+    document.querySelectorAll('[data-toggle-password]').forEach(button => {
+        button.addEventListener('click', () => {
+            const input = document.getElementById(button.dataset.togglePassword);
+            const visible = input.type === 'password';
+            input.type = visible ? 'text' : 'password';
+            button.setAttribute('aria-pressed', String(visible));
+            button.querySelector('span').textContent = visible ? 'Hide' : 'Show';
+        });
+    });
+    document.getElementById('password').addEventListener('input', updatePasswordFeedback);
+    document.getElementById('confirm_password').addEventListener('input', updatePasswordFeedback);
+    document.getElementById('account_id').addEventListener('input', () => setAccountExists(false));
+</script>
+{% endblock %}

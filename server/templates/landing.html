@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}The Dorian Wall - Encrypted Storage with Post-Quantum Cryptography{% endblock %}
+
+{% block content %}
+<div class="landing-page min-h-screen flex flex-col">
+    <!-- Navigation -->
+    <nav class="bg-elevated/50 backdrop-blur-sm border-b border-border sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <span class="font-semibold text-lg text-white">The Dorian Wall</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="/ui/register" class="btn btn-secondary text-sm">Get Started</a>
+                    <a href="/ui/login" class="btn btn-primary text-sm">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <main id="main-content" class="flex-1 flex items-center justify-center px-4 py-20">
+        <div class="max-w-4xl w-full text-center">
+            <div class="inline-flex items-center gap-2 bg-cyan-600/10 border border-cyan-600/30 rounded-full px-4 py-1.5 mb-8">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                </span>
+                <span class="text-cyan-300 text-sm font-medium">Post-Quantum Cryptography • ML-DSA-65 + ML-KEM-768</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-gradient-to-r from-white via-cyan-200 to-blue-200 bg-clip-text text-transparent">
+                Post-Quantum<br>Encrypted Storage
+            </h1>
+
+            <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                A proof-of-concept cloud storage built on NIST-standardized post-quantum cryptography.
+                Your files are encrypted end-to-end in the browser before upload. The server never sees your plaintext.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <a href="/ui/register" class="btn btn-primary px-8 py-3 text-lg w-full sm:w-auto">
+                    <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                    </svg>
+                    Create Account
+                </a>
+                <a href="/ui/login" class="btn btn-secondary px-8 py-3 text-lg w-full sm:w-auto">
+                    <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v4"/>
+                    </svg>
+                    Sign In
+                </a>
+            </div>
+
+            <!-- Trust indicators -->
+            <div class="flex flex-wrap items-center justify-center gap-6 text-slate-500 text-sm">
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>End-to-End Encrypted</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>Post-Quantum Auth</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>Client-Encrypted File Content</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>Open Source</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features -->
+    <section class="py-20 px-4 bg-elevated/30 border-y border-border">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-16">Built for the Quantum Era</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card group hover:border-cyan-500/30 transition-colors">
+                    <div class="w-12 h-12 rounded-lg bg-cyan-600/20 flex items-center justify-center mb-4 group-hover:bg-cyan-600/30 transition-colors">
+                        <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Post-Quantum Authentication</h3>
+                    <p class="text-slate-400">ML-DSA-65 signatures and ML-KEM-768 key encapsulation support post-quantum authentication and file-key wrapping. Production assurance depends on a reviewed deployment.</p>
+                </div>
+                <div class="card group hover:border-cyan-500/30 transition-colors">
+                    <div class="w-12 h-12 rounded-lg bg-green-600/20 flex items-center justify-center mb-4 group-hover:bg-green-600/30 transition-colors">
+                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">True End-to-End Encryption</h3>
+                    <p class="text-slate-400">Files encrypted with AES-256-GCM in your browser. Server stores only ciphertext. Separate KMS for envelope encryption.</p>
+                </div>
+                <div class="card group hover:border-cyan-500/30 transition-colors">
+                    <div class="w-12 h-12 rounded-lg bg-purple-600/20 flex items-center justify-center mb-4 group-hover:bg-purple-600/30 transition-colors">
+                        <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Cryptographic Sharing</h3>
+                    <p class="text-slate-400">Share files by re-wrapping keys to recipient's public key. Server relays grants but cannot create them. Revocable, forward-secure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Details -->
+    <section class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-16">Cryptographic Architecture</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                        Authentication Flow
+                    </h3>
+                    <div class="space-y-3 text-sm text-slate-300 font-mono">
+                        <div class="bg-elevated p-3 rounded border-l-4 border-cyan-500">1. Register: Generate ML-DSA-65 + ML-KEM-768 keypairs</div>
+                        <div class="bg-elevated p-3 rounded border-l-4 border-cyan-500">2. Handshake: Server encapsulates shared secret (ML-KEM)</div>
+                        <div class="bg-elevated p-3 rounded border-l-4 border-cyan-500">3. Challenge: Client signs random challenge (ML-DSA)</div>
+                        <div class="bg-elevated p-3 rounded border-l-4 border-cyan-500">4. Token: HKDF(KEM secret, QRNG) → ML-DSA signed JWT (10min)</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                        Encryption Layers
+                    </h3>
+                    <div class="space-y-3 text-sm text-slate-300 font-mono">
+                        <div class="bg-elevated p-3 rounded border-l-4 border-green-500">Client E2E: AES-256-GCM(file_key) → ML-KEM.encap(file_key, recipient_pub)</div>
+                        <div class="bg-elevated p-3 rounded border-l-4 border-green-500">Server Envelope: AES-256-GCM(KMS_derived_key) → stored blob</div>
+                        <div class="bg-elevated p-3 rounded border-l-4 border-green-500">KMS: master_key → HKDF("file-key|{id}") → per-file keys</div>
+                        <div class="bg-elevated p-3 rounded border-l-4 border-green-500">Sharing: Owner re-wraps file_key to recipient's KEM pubkey</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-elevated border-t border-border py-12 px-4">
+        <div class="max-w-7xl mx-auto text-center text-slate-500 text-sm">
+            <p>The Dorian Wall v2 — Proof of Concept</p>
+            <p class="mt-2">Built with FastAPI, liboqs, ML-KEM-768, ML-DSA-65, AES-256-GCM</p>
+            <div class="mt-4 flex items-center justify-center gap-4">
+                <a href="https://github.com/open-quantum-safe/liboqs" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">liboqs</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">NIST PQC Standards</a>
+                <span class="text-slate-700">•</span>
+                <a href="https://github.com/paulmillr/noble-post-quantum" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">@noble/post-quantum</a>
+            </div>
+            <div class="mt-5"><a href="/ui/security" class="font-medium text-cyan-700 hover:text-cyan-500">Cybersecurity policies</a></div>
+        </div>
+    </footer>
+</div>
+{% endblock %}

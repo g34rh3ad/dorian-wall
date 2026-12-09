@@ -1,0 +1,99 @@
+<div class="space-y-4">
+    <!-- Folders -->
+    <div x-show="folders.length > 0">
+        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Folders</h3>
+        <div class="space-y-1">
+            <template x-for="folder in folders" :key="folder.folder_id">
+                <div class="flex items-center gap-3 p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-cyan-500/30 transition-colors cursor-pointer"
+                     @click="$dispatch('navigate', { detail: { folderId: folder.folder_id } })">
+                    <svg class="w-6 h-6 text-yellow-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium truncate" x-text="folder.name"></p>
+                        <p class="text-xs text-slate-500" x-text="formatDate(folder.created)"></p>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- Files -->
+    <div x-show="files.length > 0">
+        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Files</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="border-b border-slate-700">
+                        <th class="table-th w-12"></th>
+                        <th class="table-th">Name</th>
+                        <th class="table-th hidden md:table-cell">Size</th>
+                        <th class="table-th hidden lg:table-cell">Modified</th>
+                        <th class="table-th hidden xl:table-cell">Version</th>
+                        <th class="table-th hidden xl:table-cell">Shares</th>
+                        <th class="table-th w-24">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-700">
+                    <template x-for="file in files" :key="file.file_id">
+                        <tr class="file-row">
+                            <td class="table-td">
+                                <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 002.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                            </td>
+                            <td class="table-td">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono text-sm truncate max-w-xs" x-text="file.filename"></span>
+                                    <span class="badge badge-info hidden sm:inline-flex" x-text="'v' + file.version"></span>
+                                </div>
+                            </td>
+                            <td class="table-td hidden md:table-cell" x-text="formatBytes(file.size)"></td>
+                            <td class="table-td hidden lg:table-cell" x-text="formatDate(file.created)"></td>
+                            <td class="table-td hidden xl:table-cell">v<span x-text="file.version"></span></td>
+                            <td class="table-td hidden xl:table-cell">
+                                <span class="badge" :class="file.shared_with_count > 0 ? 'badge-success' : 'badge-info'" x-text="file.shared_with_count"></span>
+                            </td>
+                            <td class="table-td">
+                                <div class="flex items-center gap-1">
+                                    <button @click="downloadFile(file.file_id, file.filename)" class="btn-ghost p-2 text-cyan-400" title="Download"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg></button>
+                                    <button @click="$dispatch('show-versions', { detail: { fileId: file.file_id } })" class="btn-ghost p-2 text-slate-400" title="Versions"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></button>
+                                    <button @click="$dispatch('show-shares', { detail: { fileId: file.file_id, fileName: file.filename } })" class="btn-ghost p-2 text-purple-400" title="Share"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg></button>
+                                    <button @click="deleteFile(file.file_id)" class="btn-ghost p-2 text-red-400" title="Delete"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div x-show="folders.length === 0 && files.length === 0" class="text-center py-16">
+        <svg class="w-16 h-16 mx-auto text-slate-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+        <p class="text-slate-400">No files or folders yet</p>
+        <p class="text-slate-500 text-sm mt-1">Upload a file or create a folder to get started</p>
+    </div>
+</div>
+
+<script>
+    // Event listeners for HTMX-loaded partials
+    document.body.addEventListener('navigate', (e) => {
+        const app = document.querySelector('[x-data="driveApp"]');
+        if (app && app.__x) {
+            app.__x.$data.navigate('files', e.detail.folderId);
+        }
+    });
+
+    document.body.addEventListener('show-versions', (e) => {
+        // Handled by drive.html Alpine component
+    });
+
+    document.body.addEventListener('show-shares', (e) => {
+        // Handled by drive.html Alpine component
+    });
+
+    function formatDate(ts) {
+        return DorianWall.formatDate(ts);
+    }
+    function formatBytes(bytes) {
+        return DorianWall.formatBytes(bytes);
+    }
+</script>

@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - The Dorian Wall{% endblock %}
+
+{% block extra_head %}
+<style>
+    .settings-app{--s-bg:#080d18;--s-panel:#101827;--s-line:rgba(148,163,184,.14);--s-muted:#8fa0b8;min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr);background:var(--s-bg);color:#e8eef8;font-family:Inter,system-ui,sans-serif}
+    .settings-app *{box-sizing:border-box}.settings-app button,.settings-app input{font:inherit}.settings-app button{color:inherit}
+    .settings-sidebar{display:flex;flex-direction:column;padding:22px 15px 16px;border-right:1px solid var(--s-line);background:linear-gradient(180deg,#121c2d,#0c1320)}
+    .settings-brand{display:flex;align-items:center;gap:11px;padding:3px 9px 26px;text-decoration:none;color:#f4f7fc}.settings-brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(99,227,238,.3);border-radius:12px;background:rgba(34,211,238,.11);color:#71e2e9}.settings-brand-mark svg{width:20px;height:20px}.settings-brand small{display:block;margin-top:3px;color:#8292aa;font-size:9px;letter-spacing:.15em;text-transform:uppercase}
+    .settings-nav-label{padding:9px 11px;color:#74839a;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.settings-nav{display:grid;gap:5px}.settings-nav button,.settings-nav a{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#aab7ca;text-align:left;text-decoration:none;font-size:12px;cursor:pointer}.settings-nav button:hover,.settings-nav a:hover{background:rgba(148,163,184,.07);color:white}.settings-nav button.active{border-color:rgba(103,217,238,.13);background:rgba(34,211,238,.11);color:#a8f2f5}.settings-nav svg{width:17px;height:17px;flex:none;color:#8798b0}.settings-nav button.active svg{color:#63e3ee}.settings-sidebar-bottom{margin-top:auto;padding:16px 10px 2px;border-top:1px solid var(--s-line);color:#cbd6e5;font-size:11px}.settings-sidebar-bottom span{display:block;margin-top:4px;color:#8190a6;font-size:10px}
+    .settings-main{min-width:0;display:flex;flex-direction:column}.settings-topbar{height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 clamp(18px,4vw,52px);border-bottom:1px solid var(--s-line);background:rgba(8,13,24,.7)}.settings-topbar-title{font-size:13px;color:#b5c1d2}.settings-topbar-actions{display:flex;align-items:center;gap:9px}.settings-icon-button{width:38px;height:38px;display:none;place-items:center;border:1px solid var(--s-line);border-radius:10px;background:#111a29;color:#b7c5d7;cursor:pointer}.settings-icon-button svg{width:18px;height:18px}.settings-button{min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid var(--s-line);border-radius:9px;background:#111a29;color:#d4deeb;font-size:11px;font-weight:600;text-decoration:none;cursor:pointer}.settings-button:hover{border-color:rgba(148,163,184,.35);background:#172237}.settings-button.primary{border-color:rgba(99,227,238,.35);background:linear-gradient(110deg,#1db6c4,#3d82ed);color:#06141d}.settings-button.danger{border-color:rgba(248,113,113,.25);background:rgba(127,29,29,.16);color:#ffb2b5}
+    .settings-content{width:min(1060px,100%);margin:0 auto;padding:34px clamp(18px,4vw,52px) 52px}.settings-heading{margin-bottom:24px}.settings-eyebrow{color:#68d8e2;font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}.settings-heading h1{margin:8px 0 5px;color:#f5f8fd;font-size:26px;letter-spacing:-.035em}.settings-heading p{margin:0;color:#91a0b5;font-size:12px;line-height:1.6}.settings-panel{display:none}.settings-panel.active{display:block}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.settings-card{padding:21px;border:1px solid var(--s-line);border-radius:15px;background:linear-gradient(145deg,rgba(17,27,43,.92),rgba(12,20,34,.92));box-shadow:0 15px 40px rgba(0,0,0,.12)}.settings-card.full{grid-column:1/-1}.settings-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:17px}.settings-card h2{margin:0;color:#edf2f9;font-size:14px;font-weight:650}.settings-card p{color:#8f9eb2;font-size:11px;line-height:1.65}.settings-card-head p{margin:6px 0 0}.settings-info-list{display:grid;gap:0}.settings-info-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:15px;padding:13px 0;border-top:1px solid rgba(148,163,184,.09);font-size:11px}.settings-info-row:first-child{border-top:0}.settings-info-label{color:#8594aa}.settings-info-value{color:#e3ebf6;overflow-wrap:anywhere}.settings-mono{font-family:'JetBrains Mono',monospace;color:#8feaf0}.settings-chip{display:inline-flex;align-items:center;padding:5px 8px;margin:2px 4px 2px 0;border:1px solid rgba(99,227,238,.15);border-radius:999px;background:rgba(34,211,238,.08);color:#a5edf1;font-size:9px}
+    .settings-form{display:grid;gap:14px}.settings-field{display:grid;gap:7px}.settings-field label{color:#c3cede;font-size:11px;font-weight:600}.settings-input{width:100%;min-height:42px;padding:10px 12px;border:1px solid rgba(148,163,184,.19);border-radius:9px;outline:none;background:#0b1220;color:#edf3fc;font-size:12px}.settings-input:focus{border-color:rgba(99,227,238,.55);box-shadow:0 0 0 3px rgba(34,211,238,.08)}.settings-hint{min-height:16px;color:#8392a7;font-size:10px}.settings-strength{height:5px;overflow:hidden;border-radius:99px;background:#273449}.settings-strength span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#f87171,#fbbf24,#34d399);transition:width .18s}.settings-session{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid rgba(148,163,184,.12);border-radius:11px;background:rgba(8,13,24,.55)}.settings-session-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(99,227,238,.14);border-radius:10px;background:rgba(34,211,238,.08);color:#7fe2e9}.settings-session-icon svg{width:17px;height:17px}.settings-session strong{display:block;color:#e5edf7;font-size:11px}.settings-session span{display:block;margin-top:4px;color:#8796ab;font-size:10px;overflow-wrap:anywhere}.settings-key{padding:14px;border:1px solid rgba(148,163,184,.11);border-radius:11px;background:rgba(8,13,24,.54)}.settings-key-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#dbe4f0;font-size:11px;font-weight:600}.settings-key-value{color:#86dce7;font-family:monospace;font-size:10px;line-height:1.6;overflow-wrap:anywhere}.settings-key-value.missing{color:#f3bd72}.settings-empty{padding:18px;border:1px dashed rgba(148,163,184,.16);border-radius:11px;color:#8796ab;font-size:11px;line-height:1.6}.settings-alert{margin-top:12px;color:#8ea0b8;font-size:10px;line-height:1.6}
+    .settings-shade{display:none}
+    @media(max-width:860px){.settings-app{grid-template-columns:minmax(0,1fr)}.settings-sidebar{position:fixed;inset:0 auto 0 0;z-index:45;width:270px;transform:translateX(-105%);transition:transform .2s ease}.settings-sidebar.open{transform:translateX(0)}.settings-shade.open{position:fixed;inset:0;z-index:40;display:block;background:rgba(1,5,12,.65)}.settings-icon-button{display:grid}.settings-content{padding-top:26px}}
+    @media(max-width:560px){.settings-topbar{height:62px;padding:0 14px}.settings-content{padding:20px 13px 32px}.settings-heading h1{font-size:23px}.settings-grid{grid-template-columns:1fr;gap:12px}.settings-card{padding:17px}.settings-card.full{grid-column:auto}.settings-info-row{grid-template-columns:1fr;gap:5px}.settings-topbar-title{font-size:11px}.settings-button{padding:0 11px;font-size:10px}}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="settings-app">
+    <div class="settings-shade" id="settings-shade"></div>
+    <aside class="settings-sidebar" id="settings-sidebar">
+        <a href="/ui" class="settings-brand"><span class="settings-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6l7-3z"/><path d="m9.5 12 1.7 1.7 3.5-3.7"/></svg></span><span><strong>The Dorian Wall</strong><small>Account settings</small></span></a>
+        <div class="settings-nav-label">Your account</div>
+        <nav class="settings-nav" aria-label="Settings sections">
+            <button type="button" class="active" data-settings-tab="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></svg>Account</button>
+            <button type="button" data-settings-tab="security"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6l7-3z"/><path d="m9.5 12 1.7 1.7 3.5-3.7"/></svg>Password & security</button>
+            <button type="button" data-settings-tab="identity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 8-8 2 2-2 2 1.5 1.5-2.5 2.5-1.5-1.5-3 3"/></svg>Keys & identity</button>
+            <button type="button" data-settings-tab="sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8m-4-3v3m-5-9 3 3 6-6"/></svg>Sessions</button>
+            <a href="/ui/drive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m15 18-6-6 6-6M9 12h12"/></svg>Back to drive</a>
+            {% if 'admin' in user.scope %}<a href="/admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v18m9-9H3"/><circle cx="12" cy="12" r="9"/></svg>Admin dashboard</a>{% endif %}
+        </nav>
+        <div class="settings-sidebar-bottom"><strong>{{ user.sub }}</strong><span>Secure account</span></div>
+    </aside>
+    <main id="main-content" class="settings-main">
+        <header class="settings-topbar">
+            <div class="settings-topbar-actions"><button type="button" class="settings-icon-button" id="settings-menu-button" aria-label="Open settings navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span class="settings-topbar-title">Workspace / <strong id="settings-current-title">Account</strong></span></div>
+            <div class="settings-topbar-actions"><a href="/ui/drive" class="settings-button">Back to drive</a><button type="button" class="settings-button danger" id="settings-signout">Sign out</button></div>
+        </header>
+        <div class="settings-content">
+            <div class="settings-heading"><div class="settings-eyebrow">Account center</div><h1 id="settings-page-heading">Your account</h1><p>Manage your sign-in, device identity, and active session.</p></div>
+            <section class="settings-panel active" data-settings-panel="account">
+                <div class="settings-grid">
+                    <article class="settings-card full"><div class="settings-card-head"><div><h2>Account overview</h2><p>Your account details and current access.</p></div><span class="settings-chip" id="settings-role">Account</span></div><div class="settings-info-list"><div class="settings-info-row"><div class="settings-info-label">Account ID</div><div class="settings-info-value settings-mono" id="settings-account-id"></div></div><div class="settings-info-row"><div class="settings-info-label">Access</div><div class="settings-info-value" id="settings-scopes"></div></div><div class="settings-info-row"><div class="settings-info-label">Current session started</div><div class="settings-info-value" id="settings-issued"></div></div><div class="settings-info-row"><div class="settings-info-label">Session expires</div><div class="settings-info-value" id="settings-expires"></div></div></div></article>
+                    <article class="settings-card"><div class="settings-card-head"><div><h2>Private by design</h2><p>Your device identity stays in this browser.</p></div></div><div class="settings-session"><div class="settings-session-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6l7-3z"/><path d="m9.5 12 1.7 1.7 3.5-3.7"/></svg></div><div><strong>Keys remain on this device</strong><span>Secret keys are encrypted locally with your password.</span></div></div></article>
+                    <article class="settings-card"><div class="settings-card-head"><div><h2>This browser</h2><p>Use the Sessions section to review this sign-in.</p></div></div><div class="settings-session"><div class="settings-session-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></svg></div><div><strong id="settings-browser-name">Current device</strong><span id="settings-browser-detail">This browser session is active.</span></div></div></article>
+                </div>
+            </section>
+            <section class="settings-panel" data-settings-panel="security">
+                <div class="settings-grid">
+                    <article class="settings-card full"><div class="settings-card-head"><div><h2>Change password</h2><p>Use at least 12 characters. Your existing encrypted identity stays on this device.</p></div></div><form id="settings-password-form" class="settings-form"><div class="settings-field"><label for="settings-old-password">Current password</label><input class="settings-input" id="settings-old-password" name="old_password" type="password" autocomplete="current-password" required></div><div class="settings-field"><label for="settings-new-password">New password</label><input class="settings-input" id="settings-new-password" name="new_password" type="password" autocomplete="new-password" minlength="12" required><div class="settings-strength"><span id="settings-strength-bar"></span></div><div class="settings-hint" id="settings-strength-label">At least 12 characters</div></div><div class="settings-field"><label for="settings-confirm-password">Confirm new password</label><input class="settings-input" id="settings-confirm-password" type="password" autocomplete="new-password" minlength="12" required><div class="settings-hint" id="settings-confirm-hint"></div></div><div><button type="submit" class="settings-button primary" id="settings-password-submit">Update password</button></div></form></article>
+                    <article class="settings-card full"><div class="settings-card-head"><div><h2>Sign out everywhere</h2><p>Revoke all active sessions for this account, including this browser.</p></div></div><button type="button" class="settings-button danger" id="settings-revoke-all">Sign out all devices</button></article>
+                </div>
+            </section>
+            <section class="settings-panel" data-settings-panel="identity">
+                <div class="settings-grid">
+                    <article class="settings-card full"><div class="settings-card-head"><div><h2>Cryptographic identity</h2><p>Public fingerprints identify the signing and encryption keys enrolled with this account.</p></div></div><div class="settings-grid"><div class="settings-key"><div class="settings-key-label"><span>ML-DSA-65 · Signing key</span></div><div class="settings-key-value" id="settings-sig-fingerprint">Checking this browser…</div></div><div class="settings-key"><div class="settings-key-label"><span>ML-KEM-768 · Encryption key</span></div><div class="settings-key-value" id="settings-kem-fingerprint">Checking this browser…</div></div></div><p class="settings-alert">Keep your encrypted identity backup in a safe place. Without the matching browser identity, you cannot sign in from another device.</p></article>
+                    <article class="settings-card full"><div class="settings-card-head"><div><h2>Identity backup</h2><p>Download a backup of the encrypted key material stored in this browser.</p></div></div><button type="button" class="settings-button primary" id="settings-export-identity">Export identity backup</button><p class="settings-alert">The export includes private key material in encrypted form. Store the file securely.</p></article>
+                </div>
+            </section>
+            <section class="settings-panel" data-settings-panel="sessions">
+                <div class="settings-grid"><article class="settings-card full"><div class="settings-card-head"><div><h2>Current session</h2><p>Authentication tokens expire automatically. Sign out when you finish using a shared device.</p></div></div><div class="settings-session"><div class="settings-session-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8m-8 4h5"/></svg></div><div><strong id="session-device">This browser</strong><span id="session-agent"></span><span id="session-time"></span></div></div><div style="margin-top:16px"><button type="button" class="settings-button danger" id="settings-signout-current">Sign out of this device</button></div></article><article class="settings-card full"><h2>Session safety</h2><p>Use a unique device for sensitive work and sign out after using a shared computer. You can revoke all sessions from Password & security.</p></article></div>
+            </section>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(() => {
+    const user = {{ user | tojson }};
+    const token = localStorage.getItem('auth_token') || '';
+    const decodePayload = () => {
+        try {
+            const encoded = token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+            const padded = encoded.padEnd(Math.ceil(encoded.length / 4) * 4, '=');
+            return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(padded), char => char.charCodeAt(0))));
+        } catch { return {}; }
+    };
+    const claims = decodePayload();
+    const byId = id => document.getElementById(id);
+    const formatDate = seconds => seconds ? new Date(seconds * 1000).toLocaleString() : 'Not available';
+    const authHeaders = () => ({ Authorization: `Bearer ${token}` });
+    const tabs = { account: 'Account', security: 'Password & security', identity: 'Keys & identity', sessions: 'Sessions' };
+
+    byId('settings-account-id').textContent = user.sub || 'Unknown account';
+    byId('settings-role').textContent = (user.scope || []).includes('admin') ? 'Administrator' : 'Standard account';
+    byId('settings-scopes').innerHTML = '';
+    for (const scope of (user.scope || [])) {
+        const chip = document.createElement('span'); chip.className = 'settings-chip'; chip.textContent = scope; byId('settings-scopes').appendChild(chip);
+    }
+    byId('settings-issued').textContent = formatDate(claims.iat);
+    byId('settings-expires').textContent = formatDate(claims.exp);
+    byId('settings-browser-detail').textContent = navigator.userAgent;
+    byId('session-agent').textContent = navigator.userAgent;
+    byId('session-time').textContent = `Signed in ${formatDate(claims.iat)} · expires ${formatDate(claims.exp)}`;
+    byId('settings-browser-name').textContent = /Mobile|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile browser' : 'Desktop browser';
+
+    function setTab(name) {
+        document.querySelectorAll('[data-settings-panel]').forEach(panel => panel.classList.toggle('active', panel.dataset.settingsPanel === name));
+        document.querySelectorAll('[data-settings-tab]').forEach(button => button.classList.toggle('active', button.dataset.settingsTab === name));
+        byId('settings-current-title').textContent = tabs[name] || tabs.account;
+        byId('settings-page-heading').textContent = name === 'account' ? 'Your account' : tabs[name];
+        byId('settings-sidebar').classList.remove('open'); byId('settings-shade').classList.remove('open');
+    }
+    document.querySelectorAll('[data-settings-tab]').forEach(button => button.addEventListener('click', () => setTab(button.dataset.settingsTab)));
+    byId('settings-menu-button').addEventListener('click', () => { byId('settings-sidebar').classList.toggle('open'); byId('settings-shade').classList.toggle('open'); });
+    byId('settings-shade').addEventListener('click', () => { byId('settings-sidebar').classList.remove('open'); byId('settings-shade').classList.remove('open'); });
+
+    function strength(password) {
+        let score = 0;
+        if (password.length >= 12) score += 25;
+        if (password.length >= 20) score += 15;
+        if (/[A-Z]/.test(password)) score += 15;
+        if (/[a-z]/.test(password)) score += 15;
+        if (/[0-9]/.test(password)) score += 15;
+        if (/[^A-Za-z0-9]/.test(password)) score += 15;
+        return Math.min(100, score);
+    }
+    function updatePasswordHints() {
+        const password = byId('settings-new-password').value;
+        const confirm = byId('settings-confirm-password').value;
+        const score = strength(password);
+        byId('settings-strength-bar').style.width = `${score}%`;
+        byId('settings-strength-label').textContent = password.length < 12 ? 'At least 12 characters required' : score < 55 ? 'Add a number or symbol to strengthen it' : score < 80 ? 'Good password' : 'Strong password';
+        byId('settings-confirm-hint').textContent = !confirm ? '' : confirm === password ? 'Passwords match' : 'Passwords do not match';
+        byId('settings-confirm-hint').style.color = !confirm || confirm === password ? '#8fa0b8' : '#fca5a5';
+    }
+    byId('settings-new-password').addEventListener('input', updatePasswordHints);
+    byId('settings-confirm-password').addEventListener('input', updatePasswordHints);
+    byId('settings-password-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const data = Object.fromEntries(new FormData(form).entries());
+        if (data.new_password !== byId('settings-confirm-password').value) return DorianWall.showToast('Passwords do not match', 'error');
+        if (data.new_password.length < 12) return DorianWall.showToast('Password must be at least 12 characters', 'error');
+        const button = byId('settings-password-submit'); button.disabled = true; button.textContent = 'Updating…';
+        try {
+            const response = await fetch('/password/change', { method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() }, body: JSON.stringify(data) });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.detail || 'Could not update password');
+            DorianWall.showToast('Password updated', 'success'); form.reset(); updatePasswordHints();
+        } catch (error) { DorianWall.showToast(error.message, 'error'); }
+        finally { button.disabled = false; button.textContent = 'Update password'; }
+    });
+
+    async function fingerprint(storageKey, target) {
+        const value = localStorage.getItem(storageKey);
+        const node = byId(target);
+        if (!value) { node.textContent = 'Identity key is not stored in this browser'; node.classList.add('missing'); return; }
+        try {
+            const digest = await crypto.subtle.digest('SHA-256', Uint8Array.from(atob(value), char => char.charCodeAt(0)));
+            node.textContent = Array.from(new Uint8Array(digest)).slice(0, 8).map(byte => byte.toString(16).padStart(2, '0')).join(':');
+        } catch { node.textContent = 'Could not read the local identity'; node.classList.add('missing'); }
+    }
+    fingerprint(`sig_priv_${user.sub}`, 'settings-sig-fingerprint');
+    fingerprint(`kem_priv_${user.sub}`, 'settings-kem-fingerprint');
+
+    byId('settings-export-identity').addEventListener('click', () => {
+        const sig = localStorage.getItem(`sig_priv_${user.sub}`); const kem = localStorage.getItem(`kem_priv_${user.sub}`);
+        if (!sig || !kem) return DorianWall.showToast('No identity backup is available in this browser', 'error');
+        const payload = { account_id: user.sub, sig_private_key: sig, kem_private_key: kem, exported_at: Date.now() };
+        const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+        const link = document.createElement('a'); link.href = url; link.download = `dorian-wall-identity-${user.sub}.json`; link.click(); URL.revokeObjectURL(url);
+        DorianWall.showToast('Encrypted identity backup exported', 'success');
+    });
+    async function signOut() {
+        try { await fetch('/session/logout', { method: 'POST', headers: authHeaders() }); } catch {}
+        localStorage.removeItem('auth_token'); sessionStorage.removeItem('sig_priv'); sessionStorage.removeItem('kem_priv'); window.location.href = '/ui/login';
+    }
+    byId('settings-signout').addEventListener('click', signOut);
+    byId('settings-signout-current').addEventListener('click', signOut);
+    byId('settings-revoke-all').addEventListener('click', async () => {
+        if (!confirm('This signs out every active device, including this one. Continue?')) return;
+        try { await fetch('/sessions/revoke-all', { method: 'POST', headers: authHeaders() }); }
+        finally { localStorage.removeItem('auth_token'); sessionStorage.removeItem('sig_priv'); sessionStorage.removeItem('kem_priv'); window.location.href = '/ui/login'; }
+    });
+})();
+</script>
+{% endblock %}

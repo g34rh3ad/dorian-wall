@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: quantum_auth
+      POSTGRES_USER: qad
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD before starting Docker Compose}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qad -d quantum_auth"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  kms:
+    build:
+      context: .
+      dockerfile: kms/Dockerfile
+    volumes:
+      - kms_data:/home/app/.local/share/quantum-auth-kms
+    # KMS runs as daemon, no ports exposed
+
+  app:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    ports:
+      - "8444:8444"
+    environment:
+      QAD_DATABASE_URL: postgresql+psycopg://qad:${POSTGRES_PASSWORD}@postgres:5432/quantum_auth
+      QAD_REDIS_URL: redis://redis:6379/0
+      QAD_KMS_SOCKET: /home/app/.local/share/quantum-auth-kms/kms.sock
+      QAD_STORAGE_DIR: /data/storage
+      QAD_STATIC_DIR: /app/static
+      QAD_CERT_FILE: /data/certs/cert.pem
+      QAD_KEY_FILE: /data/certs/key.pem
+      QAD_LOG_LEVEL: INFO
+      QAD_LOG_JSON: "true"
+    volumes:
+      - app_data:/data
+      - kms_data:/home/app/.local/share/quantum-auth-kms
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kms:
+        condition: service_started
+    # Generate self-signed cert on first run
+    command: >
+      sh -c "
+        if [ ! -f /data/certs/cert.pem ]; then
+          mkdir -p /data/certs &&
+          openssl req -x509 -newkey rsa:4096 -keyout /data/certs/key.pem -out /data/certs/cert.pem -days 365 -nodes -subj '/CN=localhost' 2>/dev/null;
+        fi &&
+        python -m scripts.init_db &&
+        python -m kms.daemon &
+        sleep 2 &&
+        python -m server.main
+      "
+
+volumes:
+  postgres_data:
+  redis_data:
+  kms_data:
+  app_data:

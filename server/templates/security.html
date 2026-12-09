@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Cybersecurity Policies - The Dorian Wall{% endblock %}
+{% block extra_head %}
+<style>
+    .security-page { background:#f6f8fb; }
+    .security-hero { background:radial-gradient(ellipse at 8% 0%,rgba(37,99,235,.11),transparent 42%),linear-gradient(135deg,#101b2d,#172b46); }
+    .security-card { border:1px solid #dce3ec;background:#fff;box-shadow:0 8px 28px rgba(23,32,51,.045); }
+    .security-number { display:grid;width:34px;height:34px;place-items:center;border:1px solid #dce8f6;border-radius:10px;background:#eff5fc;color:#2456a1;font-size:12px;font-weight:700; }
+    .security-card p,.security-card li { color:#53637a;font-size:14px;line-height:1.75; }
+    .security-card ul { margin-top:12px;padding-left:19px;list-style:disc; }
+    .security-card li+li { margin-top:6px; }
+    .security-card h2 { color:#172033;font-size:18px;font-weight:700;letter-spacing:-.02em; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="security-page min-h-screen flex flex-col">
+    <header class="border-b border-border bg-white/90 backdrop-blur">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+            <a href="/ui" class="inline-flex items-center gap-3 font-semibold text-slate-900" aria-label="The Dorian Wall home">
+                <span class="grid h-9 w-9 place-items-center rounded-xl bg-blue-700 text-white" aria-hidden="true">DW</span>
+                The Dorian Wall
+            </a>
+            <nav class="flex items-center gap-4 text-sm">
+                <a href="/ui/login" class="font-medium text-slate-600 hover:text-blue-700">Sign in</a>
+                <a href="/ui/register" class="btn btn-primary">Create account</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+        <section class="security-hero px-5 py-14 text-white sm:px-8 sm:py-20">
+            <div class="mx-auto max-w-6xl">
+                <p class="text-xs font-semibold uppercase tracking-[.22em] text-cyan-200">Trust &amp; security</p>
+                <h1 class="mt-4 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">Cybersecurity policies</h1>
+                <p class="mt-5 max-w-3xl text-base leading-7 text-slate-300">
+                    These policies describe the controls present in The Dorian Wall and the safeguards expected from each deployment operator.
+                </p>
+                <div class="mt-7 flex flex-wrap gap-2 text-xs font-medium text-slate-200">
+                    <span class="rounded-full border border-white/15 bg-white/5 px-3 py-2">Client-side file encryption</span>
+                    <span class="rounded-full border border-white/15 bg-white/5 px-3 py-2">Account-scoped sharing</span>
+                    <span class="rounded-full border border-white/15 bg-white/5 px-3 py-2">Admin-controlled operations</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+            <section class="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6" aria-labelledby="policy-scope-title">
+                <h2 id="policy-scope-title" class="font-semibold text-amber-950">Scope and limitations</h2>
+                <p class="mt-2 text-sm leading-6 text-amber-900/80">
+                    The Dorian Wall is a proof-of-concept application and has not been independently security-audited or certified. This page is a technical security policy, not a privacy notice or a guarantee of regulatory compliance. The organization operating a deployment must publish its own contact, retention, backup, and incident-response details.
+                </p>
+            </section>
+
+            <div class="grid gap-5 lg:grid-cols-2">
+                <article class="security-card rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-start gap-4"><span class="security-number">01</span><div><h2>Account and access policy</h2><p class="mt-2">Access is tied to an individual account and cryptographic identity.</p></div></div>
+                    <ul>
+                        <li>Passwords are stored as Argon2id hashes. The application enforces a minimum password length and temporary lockouts after repeated failed sign-ins.</li>
+                        <li>Authentication uses a signed challenge. Admin privileges are assigned to accounts by an administrator and should be limited to people who need them.</li>
+                        <li>Use a unique password, protect the device and browser profile used for sign-in, and never share passwords or unlocked sessions.</li>
+                        <li>Maintenance mode blocks new registrations and regular-user sign-ins. Administrators retain access to manage the service.</li>
+                    </ul>
+                </article>
+
+                <article class="security-card rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-start gap-4"><span class="security-number">02</span><div><h2>Encryption and key policy</h2><p class="mt-2">File contents are encrypted in the browser before upload.</p></div></div>
+                    <ul>
+                        <li>Files use AES-256-GCM with a fresh random file key and nonce. File keys are wrapped for accounts using ML-KEM-768, HKDF-SHA-384, and AES-GCM.</li>
+                        <li>Identity signatures use ML-DSA-65. These algorithms are post-quantum cryptographic choices; that does not make the whole product “quantum-proof” or independently validated.</li>
+                        <li>Private identity keys are sealed with the account password and kept in browser storage. The server does not hold the private identity keys or the plaintext file key.</li>
+                        <li>When the KMS is available, the server adds an at-rest encryption envelope. If it is unavailable, the application stores the browser-encrypted file bytes directly.</li>
+                        <li>The source includes a mock cryptography fallback for development. Operators must verify the native liboqs implementation is active before production use.</li>
+                    </ul>
+                </article>
+
+                <article class="security-card rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-start gap-4"><span class="security-number">03</span><div><h2>Key custody and recovery</h2><p class="mt-2">Users retain responsibility for their private identity keys.</p></div></div>
+                    <ul>
+                        <li>The service cannot recreate a missing private key from an account ID or password. Losing the key can prevent sign-in and make encrypted files unrecoverable.</li>
+                        <li>Keep access to the browser profile where the identity was created. Browser storage is specific to the browser profile and site address.</li>
+                        <li>Do not send passwords, identity backup files, private keys, or recovery material through support or incident reports.</li>
+                        <li>Administrators should protect the server signing key, KMS master key, database, and storage directory with restrictive file permissions and verified backups.</li>
+                    </ul>
+                </article>
+
+                <article class="security-card rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-start gap-4"><span class="security-number">04</span><div><h2>File sharing and data handling</h2><p class="mt-2">Sharing is account-scoped and initiated by the file owner.</p></div></div>
+                    <ul>
+                        <li>Owners grant access by wrapping the file key for a recipient account. Owners can revoke a share to stop future access through the service.</li>
+                        <li>Revocation cannot erase a copy or plaintext a recipient already downloaded or saved.</li>
+                        <li>File contents are encrypted client-side, but filenames, content types, sizes, timestamps, account IDs, share relationships, and some connection and audit metadata are processed by the server.</li>
+                        <li>Deployment operators must define how long they retain database records and logs and how backups are protected and deleted.</li>
+                    </ul>
+                </article>
+
+                <article class="security-card rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-start gap-4"><span class="security-number">05</span><div><h2>Secure deployment policy</h2><p class="mt-2">Production security depends on how the application is hosted.</p></div></div>
+                    <ul>
+                        <li>Serve the application over HTTPS with valid TLS. Do not use the local development HTTP endpoint for real or sensitive data.</li>
+                        <li>Restrict network access to the API, database, file storage, KMS socket, and administrative account. Keep operating systems and dependencies patched.</li>
+                        <li>Run with the real cryptographic provider enabled, protect secret files, and monitor security and audit logs.</li>
+                        <li>Pin or self-host browser-side dependencies and review changes before deployment to reduce supply-chain risk.</li>
+                        <li>Test backup restoration, including the database, encrypted file storage, and KMS master key, before relying on backups.</li>
+                    </ul>
+                </article>
+
+                <article class="security-card rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-start gap-4"><span class="security-number">06</span><div><h2>Incident reporting and response</h2><p class="mt-2">Report suspected compromise promptly to the deployment operator.</p></div></div>
+                    <ul>
+                        <li>Use the support or security contact published by the organization operating this instance. No central incident contact is provided by this proof-of-concept.</li>
+                        <li>Include the affected account, approximate time, and relevant request or audit details. Never include passwords, private keys, or file contents.</li>
+                        <li>Operators should preserve relevant logs, restrict affected access, revoke exposed sessions, assess key exposure, and notify affected users according to their organization’s response plan.</li>
+                    </ul>
+                </article>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6 text-sm text-slate-500">
+                <p>Security policies for The Dorian Wall self-hosted proof of concept.</p>
+                <a href="/ui" class="font-semibold text-blue-700 hover:text-blue-900">Back to home <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

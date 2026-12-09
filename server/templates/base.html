@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Private cloud storage with browser-side encryption and cryptographic identity keys.">
+    <meta name="theme-color" content="#f6f8fb">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%232456a1'/%3E%3Cpath d='M20 8 30 12v7c0 6-4 10-10 13-6-3-10-7-10-13v-7l10-4Zm-4 12 3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <title>{% block title %}The Dorian Wall{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.2" integrity="sha384-Y7hw+L/jvKeWIRRkqWYfPcvVxHzVzn5REgzbawhxAuQGwX1XWe70vji+VSeHOThJ" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/@alpinejs/csp@3.14.1/dist/cdn.min.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f8fb;
+            --bg-elevated: #ffffff;
+            --bg-card: #ffffff;
+            --border: #dce3ec;
+            --text: #172033;
+            --text-muted: #66758b;
+            --accent: #2456a1;
+            --accent-hover: #1d4788;
+            --accent-glow: rgba(36, 86, 161, 0.18);
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+        * { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        html { color-scheme:light;scroll-behavior:smooth; }
+        body { min-height:100vh;height:auto;background:var(--bg);color:var(--text); }
+        .bg-card { background: var(--bg-card); }
+        .bg-elevated { background: var(--bg-elevated); }
+        .border-border { border-color: var(--border); }
+        .text-muted { color: var(--text-muted); }
+        .skip-link { position:fixed;top:10px;left:10px;z-index:100;transform:translateY(-160%);padding:.65rem 1rem;border-radius:.5rem;background:#172033;color:white;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.18); }
+        .skip-link:focus { transform:translateY(0); }
+        :where(a,button,input,select,textarea,[tabindex]):focus-visible { outline:3px solid rgba(36,86,161,.45);outline-offset:2px; }
+        @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; } }
+        :where(.btn) { display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem 1rem;border:1px solid transparent;border-radius:.625rem;font-weight:600;transition:background .18s,border-color .18s,transform .18s;cursor:pointer; }
+        :where(.btn-primary,.btn-secondary,.btn-danger,.btn-ghost) { display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem 1rem;border:1px solid transparent;border-radius:.625rem;font-weight:600;line-height:1.25;text-decoration:none;transition:background .18s,border-color .18s,transform .18s;cursor:pointer; }
+        .btn-primary:disabled,.btn-secondary:disabled,.btn-danger:disabled,.btn-ghost:disabled { cursor:not-allowed;opacity:.6; }
+        .btn:focus-visible,.input:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+        .btn-primary { background:#2456a1;color:white; }
+        .btn-primary:hover { background:#1d4788; }
+        .btn-secondary { border-color:#d5deea;background:#fff;color:#26364e; }
+        .btn-secondary:hover { border-color:#afbed2;background:#f7f9fc; }
+        .btn-danger { background:#dc2626;color:white; }
+        .btn-danger:hover { background:#ef4444; }
+        .btn-ghost { background:transparent;color:#53637a; }
+        .btn-ghost:hover { background:#edf1f6; }
+        .btn-ghost.p-2 { padding:.5rem; }
+        .input { width:100%;padding:.65rem 1rem;border:1px solid #cbd5e1;border-radius:.625rem;background:#fff;color:#172033;transition:border-color .18s,box-shadow .18s; }
+        .input::placeholder { color:#8290a4; }
+        .input:focus { border-color:#2456a1;outline:0;box-shadow:0 0 0 3px rgba(36,86,161,.12); }
+        .card { padding:1.5rem;border:1px solid var(--border);border-radius:.875rem;background:var(--bg-card); }
+        .sidebar-link { display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-radius:.625rem;color:#52627a;text-decoration:none;transition:background .18s,color .18s; }
+        .sidebar-link:hover { background:#edf2f8;color:#172033; }
+        .sidebar-link.active { border-left:2px solid #2456a1;background:#eaf0f8;color:#204b87; }
+        .table-th { padding:.75rem 1rem;color:#66758b;font-size:.75rem;font-weight:700;text-align:left;text-transform:uppercase;letter-spacing:.08em; }
+        .table-td { padding:.75rem 1rem;border-top:1px solid #e3e8ef;color:#26364e;font-size:.875rem; }
+        .badge { display:inline-flex;align-items:center;padding:.15rem .65rem;border-radius:999px;font-size:.75rem;font-weight:600; }
+        .badge-info { background:#eaf0f8;color:#204b87; }
+        .badge-success { background:#eaf6ef;color:#237447; }
+        .badge-warning { background:#fff5df;color:#8a5b0a; }
+        .badge-danger { background:#fff0ef;color:#a33b35; }
+        .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+        .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+        .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+        .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        .drop-zone { padding:2rem;border:2px dashed #b7c4d5;border-radius:.875rem;text-align:center;transition:border-color .18s,background .18s; }
+        .drop-zone.active { border-color:#2456a1;background:#eef3fa; }
+        .modal-backdrop { position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.58);backdrop-filter:blur(4px); }
+        .modal { position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:1rem; }
+        .modal-content { width:100%;max-width:32rem;max-height:90vh;overflow:auto;border:1px solid var(--border);border-radius:.875rem;background:var(--bg-card); }
+        .toast { display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-radius:.65rem;background:#1e293b;color:white;box-shadow:0 12px 35px rgba(0,0,0,.35);animation:slide-up .3s ease-out; }
+        .toast-success { background:#15803d;color:white; }
+        .toast-error { background:#b91c1c;color:white; }
+        .toast-info { background:#0e7490;color:white; }
+        @keyframes slide-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-slide-up { animation: slide-up 0.3s ease-out; }
+    </style>
+    {% block extra_head %}{% endblock %}
+    <link rel="stylesheet" href="/static/css/professional.css">
+</head>
+<body class="min-h-screen flex flex-col">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    {% block content %}{% endblock %}
+
+    <!-- Toast container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2" aria-live="polite"></div>
+
+    <script>
+        // Global utilities
+        window.DorianWall = {
+            showToast(message, type = 'info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`;
+                toast.innerHTML = `
+                    <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        ${type === 'success' ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>' : ''}
+                        ${type === 'error' ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>' : ''}
+                        ${type === 'info' ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>' : ''}
+                    </svg>
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.remove()" class="ml-2 text-white/70 hover:text-white">✕</button>
+                `;
+                container.appendChild(toast);
+                setTimeout(() => toast.remove(), 5000);
+            },
+
+            formatBytes(bytes) {
+                if (bytes === 0) return '0 B';
+                const k = 1024;
+                const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+                const i = Math.floor(Math.log(bytes) / Math.log(k));
+                return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+            },
+
+            formatDate(timestamp) {
+                return new Date(timestamp * 1000).toLocaleDateString('en-US', {
+                    year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+            },
+
+            copyToClipboard(text) {
+                navigator.clipboard.writeText(text).then(() => this.showToast('Copied to clipboard', 'success'));
+            },
+
+            confirmAction(message, callback) {
+                if (confirm(message)) callback();
+            }
+        };
+
+        // HTMX config
+        document.body.addEventListener('htmx:configRequest', (evt) => {
+            const token = localStorage.getItem('auth_token');
+            if (token) {
+                evt.detail.headers['Authorization'] = `Bearer ${token}`;
+            }
+        });
+
+        // Global error handling
+        document.body.addEventListener('htmx:responseError', (evt) => {
+            if (evt.detail.xhr.status === 401) {
+                localStorage.removeItem('auth_token');
+                window.location.href = '/ui/login';
+            } else if (evt.detail.xhr.status === 403) {
+                DorianWall.showToast('Access denied', 'error');
+            } else {
+                const msg = evt.detail.xhr.responseText || 'Request failed';
+                DorianWall.showToast(msg, 'error');
+            }
+        });
+
+        // Loading states
+        document.body.addEventListener('htmx:beforeRequest', (evt) => {
+            evt.target.classList.add('opacity-50', 'pointer-events-none');
+        });
+        document.body.addEventListener('htmx:afterRequest', (evt) => {
+            evt.target.classList.remove('opacity-50', 'pointer-events-none');
+        });
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,416 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In - The Dorian Wall{% endblock %}
+
+{% block extra_head %}
+<style>
+    .login-page {
+        position: relative;
+        isolation: isolate;
+        background:
+            radial-gradient(ellipse at 14% 18%, rgba(8, 145, 178, .16), transparent 36%),
+            radial-gradient(ellipse at 88% 82%, rgba(37, 99, 235, .15), transparent 34%),
+            #080d18;
+    }
+    .login-page::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-image: linear-gradient(rgba(148, 163, 184, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .035) 1px, transparent 1px);
+        background-size: 44px 44px;
+        content: "";
+        mask-image: linear-gradient(to bottom right, black, transparent 78%);
+    }
+    .login-layout { width: min(1120px, 100%); margin: 0 auto; }
+    .login-brand-mark { box-shadow: 0 0 32px rgba(6, 182, 212, .28); }
+    .login-card { background: rgba(15, 23, 42, .82); border: 1px solid rgba(148, 163, 184, .16); box-shadow: 0 28px 100px rgba(0, 0, 0, .38); backdrop-filter: blur(18px); }
+    .login-input { background: rgba(2, 6, 23, .55); border-color: rgba(148, 163, 184, .22); }
+    .vault-orbit { box-shadow: 0 0 70px rgba(6, 182, 212, .12), inset 0 0 40px rgba(6, 182, 212, .08); }
+    @media (max-width: 767px) {
+        .login-showcase { display: none; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main id="main-content" class="login-page min-h-screen px-5 py-7 sm:px-8 sm:py-10">
+    <div class="login-layout">
+        <header class="flex items-center justify-between mb-10 lg:mb-14">
+            <a href="/ui" class="inline-flex items-center gap-3">
+                <span class="login-brand-mark flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600">
+                    <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </span>
+                <span>
+                    <span class="block text-lg font-semibold tracking-tight text-white">The Dorian Wall</span>
+                    <span class="block text-[10px] font-medium uppercase tracking-[.24em] text-slate-500">Private cloud storage</span>
+                </span>
+            </a>
+            <a href="/ui/register" class="hidden text-sm text-slate-400 transition hover:text-white sm:inline-flex sm:items-center sm:gap-2">
+                New here? <span class="font-semibold text-cyan-300">Create account</span>
+            </a>
+        </header>
+
+        <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-20">
+            <section class="login-showcase hidden md:block">
+                <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200">
+                    <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_#67e8f9]"></span>
+                    Your keys stay in your control
+                </div>
+                <h1 class="max-w-xl text-4xl font-semibold leading-[1.12] tracking-tight text-white lg:text-5xl">A quieter place for your most important files.</h1>
+                <p class="mt-5 max-w-lg text-base leading-7 text-slate-400">Sign in to your encrypted drive. Your browser proves your identity with keys stored on this device.</p>
+
+                <div class="vault-orbit relative mt-10 flex h-56 max-w-lg items-center justify-center rounded-3xl border border-cyan-300/10 bg-slate-900/35">
+                    <div class="absolute h-40 w-40 rounded-full border border-cyan-300/10"></div>
+                    <div class="absolute h-28 w-28 rounded-full border border-blue-300/15"></div>
+                    <div class="absolute h-16 w-16 rounded-full border border-cyan-200/20"></div>
+                    <div class="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-200/30 bg-gradient-to-br from-cyan-400/20 to-blue-500/20 text-cyan-100 shadow-[0_12px_50px_rgba(6,182,212,.22)]">
+                        <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3l7 3v5c0 4.4-2.8 8.3-7 10-4.2-1.7-7-5.6-7-10V6l7-3z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.5 12l1.7 1.7 3.5-3.7"/>
+                        </svg>
+                    </div>
+                    <span class="absolute left-8 top-8 rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 font-mono text-[10px] text-cyan-200">ML-KEM-768</span>
+                    <span class="absolute bottom-8 right-8 rounded-lg border border-slate-700 bg-slate-950/80 px-3 py-2 font-mono text-[10px] text-blue-200">ML-DSA-65</span>
+                    <span class="absolute right-10 top-10 h-2 w-2 rounded-full bg-cyan-200/80 shadow-[0_0_16px_#67e8f9]"></span>
+                    <span class="absolute bottom-12 left-12 h-1.5 w-1.5 rounded-full bg-blue-300/80 shadow-[0_0_16px_#93c5fd]"></span>
+                </div>
+
+                <div class="mt-7 flex flex-wrap gap-3 text-xs text-slate-400">
+                    <span class="rounded-full border border-slate-700/80 bg-slate-900/60 px-3 py-2">Private by design</span>
+                    <span class="rounded-full border border-slate-700/80 bg-slate-900/60 px-3 py-2">Post-quantum ready</span>
+                    <span class="rounded-full border border-slate-700/80 bg-slate-900/60 px-3 py-2">Encrypted in browser</span>
+                </div>
+            </section>
+
+            <section class="login-card rounded-2xl p-6 sm:p-8">
+                <div class="mb-8">
+                    <p class="text-xs font-semibold uppercase tracking-[.22em] text-cyan-300">Secure sign in</p>
+                    <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Welcome back</h2>
+                    <p class="mt-2 text-sm leading-6 text-slate-400">Enter your account details to open your private drive.</p>
+                </div>
+
+                <form id="login_form" class="space-y-5">
+                    <div>
+                        <label for="account_id" class="mb-2 block text-sm font-medium text-slate-300">Account ID</label>
+                        <div class="relative">
+                            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2m6-10a4 4 0 100-8 4 4 0 000 8zm10 10v-2a4 4 0 00-3-3.87m-1-11.13a4 4 0 010 7.75"/>
+                            </svg>
+                            <input type="text" id="account_id" required class="login-input input pl-11" placeholder="your-account-id" autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="mb-2 flex items-center justify-between">
+                            <label for="password" class="block text-sm font-medium text-slate-300">Password</label>
+                            <span class="text-xs text-slate-500">At least 12 characters</span>
+                        </div>
+                        <div class="relative">
+                            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M7 10V7a5 5 0 0110 0v3m-11 0h12a2 2 0 012 2v7a2 2 0 01-2 2H6a2 2 0 01-2-2v-7a2 2 0 012-2zm5 4v3"/>
+                            </svg>
+                            <input type="password" id="password" required class="login-input input pl-11 pr-14" placeholder="Enter your password" autocomplete="current-password">
+                            <button type="button" data-toggle-password="password" class="absolute inset-y-0 right-0 rounded-r-lg px-4 text-xs font-medium text-slate-500 transition hover:text-cyan-200" title="Show or hide password" aria-pressed="false">
+                                <span>Show</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="group flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-950/40 transition hover:from-cyan-400 hover:to-blue-500 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-slate-900 disabled:cursor-wait disabled:opacity-60">
+                        <span>Sign in securely</span>
+                        <span data-loading-arrow aria-hidden="true" class="transition group-hover:translate-x-1">→</span>
+                        <svg data-loading-spinner hidden class="h-4 w-4 animate-spin" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+                    </button>
+                </form>
+
+                <div class="my-6 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[.2em] text-slate-600">
+                    <span class="h-px flex-1 bg-slate-700/80"></span><span>device keys</span><span class="h-px flex-1 bg-slate-700/80"></span>
+                </div>
+
+                <div id="identity_backup_panel" class="hidden rounded-xl border border-slate-700/80 bg-slate-950/35 p-4">
+                    <p class="text-sm font-medium text-slate-200">New device?</p>
+                    <p class="mt-1 text-xs leading-5 text-slate-500">Import your encrypted identity backup so this browser can sign in.</p>
+                    <label class="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-200">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12 16V4m0 0L8 8m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+                        Import identity backup
+                        <input id="identity_backup" type="file" accept="application/json,.json" class="sr-only">
+                    </label>
+                </div>
+
+                <div class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-500 sm:hidden">
+                    <span>New here?</span><a href="/ui/register" class="font-semibold text-cyan-300">Create an account</a>
+                </div>
+
+                <p class="mt-7 flex items-center justify-center gap-2 text-[11px] text-slate-600">
+                    <svg class="h-3.5 w-3.5 text-emerald-400/80" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Your private keys are never sent to the server
+                </p>
+            </section>
+        </div>
+    </div>
+    <footer class="mx-auto mt-8 max-w-6xl text-center text-xs text-slate-500">
+        <a href="/ui/security" class="font-medium text-cyan-300 hover:text-cyan-200">Cybersecurity policies</a>
+    </footer>
+</main>
+
+<script>
+    function decodeBase64UrlToBytes(value) {
+        const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
+        const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=');
+        return Uint8Array.from(atob(padded), character => character.charCodeAt(0));
+    }
+
+    const ADMIN_ACCOUNT_IDS = {{ admin_account_ids | tojson }};
+
+    function updateIdentityBackupVisibility() {
+        const accountId = document.getElementById('account_id').value.trim();
+        const panel = document.getElementById('identity_backup_panel');
+        const isAdmin = ADMIN_ACCOUNT_IDS.includes(accountId);
+        panel?.classList.toggle('hidden', !isAdmin);
+        if (!isAdmin) {
+            const backupInput = document.getElementById('identity_backup');
+            if (backupInput) backupInput.value = '';
+        }
+    }
+
+    function loginForm() {
+        return {
+            account_id: new URLSearchParams(window.location.search).get('account_id') || '',
+            password: '',
+            loading: false,
+            showPassword: false,
+
+            async importIdentity(event) {
+                const file = event.target.files?.[0];
+                if (!file) return;
+                try {
+                    const identity = JSON.parse(await file.text());
+                    if (!identity.account_id || !identity.sig_private_key || !identity.kem_private_key) {
+                        throw new Error('This file is not a valid Dorian Wall identity backup');
+                    }
+                    if (!ADMIN_ACCOUNT_IDS.includes(identity.account_id)) {
+                        throw new Error('Identity backup import is available only for administrator accounts');
+                    }
+                    localStorage.setItem(`sig_priv_${identity.account_id}`, identity.sig_private_key);
+                    localStorage.setItem(`kem_priv_${identity.account_id}`, identity.kem_private_key);
+                    this.account_id = identity.account_id;
+                    document.getElementById('account_id').value = identity.account_id;
+                    updateIdentityBackupVisibility();
+                    DorianWall.showToast('Identity imported. Enter your password to sign in.', 'success');
+                } catch (e) {
+                    DorianWall.showToast(e.message || 'Could not import identity backup', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            },
+
+            async login() {
+                const accountField = document.getElementById('account_id');
+                const passwordField = document.getElementById('password');
+                if (accountField) this.account_id = accountField.value;
+                if (passwordField) this.password = passwordField.value;
+                if (!this.account_id || !this.password) return;
+                this.loading = true;
+                setFormLoading(document.getElementById('login_form'), true);
+
+                try {
+                    if (!(await cryptoLibraryReady)) {
+                        throw new Error('Crypto library unavailable');
+                    }
+                    // Check both local identity keys before creating a server handshake.
+                    const sigPriv = await this.loadSigPrivateKey();
+                    const accountKemPriv = await this.loadKemPrivateKey();
+
+                    // 1. Init handshake
+                    const kem = new NobleKEM();
+                    const { publicKey: kemPub } = await kem.generateKeyPair();
+                    
+                    const initResp = await fetch('/session/init', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ account_id: this.account_id, kem_public_key_b64: btoa(String.fromCharCode(...kemPub)) })
+                    });
+                    
+                    if (!initResp.ok) throw new Error((await initResp.json()).detail);
+                    const { session_id, challenge_b64 } = await initResp.json();
+
+                    // 2. Sign the challenge with this account's stored identity key.
+                    const challenge = decodeBase64UrlToBytes(challenge_b64);
+                    
+                    const sig = new NobleSig();
+                    const signature = await sig.sign(sigPriv, challenge);
+
+                    // 3. Complete auth
+                    const authResp = await fetch('/session/auth', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            session_id,
+                            password: this.password,
+                            signature_b64: btoa(String.fromCharCode(...signature))
+                        })
+                    });
+                    
+                    if (!authResp.ok) throw new Error((await authResp.json()).detail);
+                    const { token } = await authResp.json();
+
+                    localStorage.setItem('auth_token', token);
+                    
+                    // Store the already-unlocked private keys for this session.
+                    sessionStorage.setItem('sig_priv', btoa(String.fromCharCode(...sigPriv)));
+                    sessionStorage.setItem('kem_priv', btoa(String.fromCharCode(...accountKemPriv)));
+                    
+                    DorianWall.showToast('Signed in successfully', 'success');
+                    const tokenPayload = JSON.parse(new TextDecoder().decode(decodeBase64UrlToBytes(token.split('.')[0])));
+                    const destination = (tokenPayload.scope || []).includes('admin') ? '/admin' : '/ui/drive';
+                    setTimeout(() => window.location.href = destination, 500);
+                } catch (e) {
+                    DorianWall.showToast(e.message, 'error');
+                } finally {
+                    this.loading = false;
+                    setFormLoading(document.getElementById('login_form'), false);
+                }
+            },
+
+            async loadSigPrivateKey() {
+                // Load sealed private key from localStorage and decrypt with password
+                const stored = localStorage.getItem(`sig_priv_${this.account_id}`);
+                if (!stored) {
+                    if (ADMIN_ACCOUNT_IDS.includes(this.account_id)) {
+                        const backupName = `dorian-wall-identity-${this.account_id}.json`;
+                        throw new Error(`This browser has no signing identity key for administrator "${this.account_id}". Import ${backupName}, or use the browser profile where it was registered.`);
+                    }
+                    throw new Error(`This browser has no signing identity key for account "${this.account_id}". Sign in from the browser profile where this account was registered; the server cannot restore this private key.`);
+                }
+                const sealed = Uint8Array.from(atob(stored), c => c.charCodeAt(0));
+                
+                // Derive seal key from password
+                const enc = new TextEncoder();
+                const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(this.password), 'PBKDF2', false, ['deriveKey']);
+                const sealKey = await crypto.subtle.deriveKey(
+                    { name: 'PBKDF2', salt: enc.encode('dorian-wall-seal'), iterations: 600000, hash: 'SHA-384' },
+                    keyMaterial,
+                    { name: 'AES-GCM', length: 256 },
+                    false,
+                    ['decrypt']
+                );
+                
+                // Decrypt
+                const iv = sealed.slice(0, 12);
+                const ciphertext = sealed.slice(12);
+                const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, sealKey, ciphertext);
+                return new Uint8Array(decrypted);
+            },
+
+            async loadKemPrivateKey() {
+                // Load sealed KEM private key from localStorage and decrypt with password
+                const stored = localStorage.getItem(`kem_priv_${this.account_id}`);
+                if (!stored) {
+                    if (ADMIN_ACCOUNT_IDS.includes(this.account_id)) {
+                        const backupName = `dorian-wall-identity-${this.account_id}.json`;
+                        throw new Error(`This browser has no encryption identity key for administrator "${this.account_id}". Import ${backupName}, or use the browser profile where it was registered.`);
+                    }
+                    throw new Error(`This browser has no encryption identity key for account "${this.account_id}". Sign in from the browser profile where this account was registered; the server cannot restore this private key.`);
+                }
+                const sealed = Uint8Array.from(atob(stored), c => c.charCodeAt(0));
+                
+                // Derive seal key from password (same as above)
+                const enc = new TextEncoder();
+                const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(this.password), 'PBKDF2', false, ['deriveKey']);
+                const sealKey = await crypto.subtle.deriveKey(
+                    { name: 'PBKDF2', salt: enc.encode('dorian-wall-seal'), iterations: 600000, hash: 'SHA-384' },
+                    keyMaterial,
+                    { name: 'AES-GCM', length: 256 },
+                    false,
+                    ['decrypt']
+                );
+                
+                // Decrypt
+                const iv = sealed.slice(0, 12);
+                const ciphertext = sealed.slice(12);
+                const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, sealKey, ciphertext);
+                return new Uint8Array(decrypted);
+            }
+        };
+    }
+
+    // Load @noble/post-quantum without top-level await in this classic script.
+    let mlKem768, mlDsa65;
+    const cryptoLibraryReady = (async () => {
+        try {
+            const [kemModule, sigModule] = await Promise.all([
+                import('https://esm.sh/@noble/post-quantum@0.7.1/ml-kem'),
+                import('https://esm.sh/@noble/post-quantum@0.7.1/ml-dsa')
+            ]);
+            mlKem768 = kemModule.ml_kem768;
+            mlDsa65 = sigModule.ml_dsa65;
+            if (!mlKem768?.keygen || !mlDsa65?.keygen) {
+                throw new Error('The crypto library did not provide the required algorithms');
+            }
+            return true;
+        } catch (e) {
+            console.error('Failed to load @noble/post-quantum from CDN:', e);
+            DorianWall.showToast('Failed to load crypto library. Check internet connection.', 'error');
+            return false;
+        }
+    })();
+
+    // NobleKEM wrapper for ML-KEM-768
+    class NobleKEM {
+        async generateKeyPair() {
+            const keys = mlKem768.keygen();
+            return { 
+                publicKey: keys.publicKey, 
+                privateKey: keys.secretKey 
+            };
+        }
+        async decapsulate(privateKey, ciphertext) {
+            return mlKem768.decapsulate(ciphertext, privateKey);
+        }
+    }
+
+    // NobleSig wrapper for ML-DSA-65
+    class NobleSig {
+        async sign(privateKey, message) {
+            return mlDsa65.sign(message, privateKey);
+        }
+        async verify(publicKey, message, signature) {
+            return mlDsa65.verify(signature, message, publicKey);
+        }
+    }
+
+    function setFormLoading(form, loading) {
+        if (!form) return;
+        const button = form.querySelector('[type="submit"]');
+        if (!button) return;
+        button.disabled = loading;
+        button.setAttribute('aria-busy', String(loading));
+        form.querySelector('[data-loading-arrow]')?.toggleAttribute('hidden', loading);
+        form.querySelector('[data-loading-spinner]')?.toggleAttribute('hidden', !loading);
+    }
+
+    const loginController = loginForm();
+    const loginFormElement = document.getElementById('login_form');
+    loginFormElement?.addEventListener('submit', event => {
+        event.preventDefault();
+        void loginController.login();
+    });
+    document.getElementById('identity_backup')?.addEventListener('change', event => {
+        void loginController.importIdentity(event);
+    });
+    document.querySelector('[data-toggle-password="password"]')?.addEventListener('click', event => {
+        const button = event.currentTarget;
+        const input = document.getElementById(button.dataset.togglePassword);
+        const visible = input.type === 'password';
+        input.type = visible ? 'text' : 'password';
+        button.setAttribute('aria-pressed', String(visible));
+        button.querySelector('span').textContent = visible ? 'Hide' : 'Show';
+    });
+    const accountIdInput = document.getElementById('account_id');
+    accountIdInput.value = loginController.account_id;
+    accountIdInput.addEventListener('input', updateIdentityBackupVisibility);
+    updateIdentityBackupVisibility();
+</script>
+{% endblock %}
