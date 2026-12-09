@@ -1,4 +1,4 @@
-# The Dorian Wall v2
+# The Dorian Wall
 
 A simplified, professional cloud storage proof-of-concept built around **post-quantum authentication** and **encrypted file storage**.
 
